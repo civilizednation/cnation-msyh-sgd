@@ -1518,12 +1518,12 @@
                 : '';
             const loopToggleHtml = isPlaylistMode
                 ? ''
-                : `<label class="flex items-center gap-2 text-xs font-bold text-indigo-500 mt-2 mb-4 cursor-pointer select-none w-fit">
-                       <input type="checkbox" id="coverSongLoopToggle" onchange="document.getElementById('coverSongAudio').loop = this.checked" class="w-4 h-4 accent-indigo-600 cursor-pointer">
+                : `<label class="flex items-center gap-2 text-lg font-bold text-indigo-500 mt-2 mb-4 cursor-pointer select-none w-fit">
+                       <input type="checkbox" id="coverSongLoopToggle" onchange="document.getElementById('coverSongAudio').loop = this.checked" class="w-6 h-6 accent-indigo-600 cursor-pointer">
                        반복재생
                    </label>`;
             const audioPlayer = song.mp3Url
-                ? `${playlistBar}<audio id="coverSongAudio" controls class="w-full mt-2"><source src="${escapeHtml(song.mp3Url)}" type="${audioMimeType}"></audio>
+                ? `${playlistBar}<audio id="coverSongAudio" controls class="w-full h-16 mt-2"><source src="${escapeHtml(song.mp3Url)}" type="${audioMimeType}"></audio>
                    ${loopToggleHtml}`
                 : '';
             // 캔버스는 앨범 이미지와 동일한 전체 정사각형 크기로 두고, 그릴 때만 좌표를 하단 15%
@@ -1547,7 +1547,6 @@
             document.getElementById('coverSongDetailContent').innerHTML = `
                 ${coverBlockHtml}
                 <div class="p-6">
-                    <h2 class="text-lg font-bold text-gray-800 truncate mb-4">${escapeHtml(song.title || '')}</h2>
                     ${audioPlayer}${ytEmbed}
                     <div class="space-y-4 mt-6">
                         ${song.desc ? `<div><h4 class="text-[11px] font-bold text-indigo-600 mb-1 tracking-widest uppercase">📖 곡 설명 / 말씀</h4><p class="text-sm text-gray-700 bg-gray-50 p-4 rounded-xl leading-relaxed whitespace-pre-line">${escapeHtml(song.desc)}</p></div>` : ''}
