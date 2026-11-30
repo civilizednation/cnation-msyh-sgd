@@ -1275,8 +1275,13 @@
             return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
-        // ===== 성가대곡 커버송 듣기 (cnation-ccm-list 컬렉션을 그대로 조회) =====
+        // ===== 성가대곡 커버송 듣기 =====
+        // "cnation-ccm-list에서 곡 추가"로 고른 곡은 그 앱의 일반 카탈로그에 실제로 있는 곡이므로
+        // 공유 컬렉션(COVER_SONGS_COL)을 그대로 조회한다. 반면 "음원 파일 직접 추가"로 업로드한
+        // 성가대 전용 커버곡은 cnation-ccm-list(그리고 그 앱이 쓰는 CCM Player)에는 나타나면 안 되므로
+        // 완전히 별도인 CHOIR_COVER_SONGS_COL에 저장한다 — 두 앱의 저장소를 구분하기 위함이다.
         const COVER_SONGS_COL = "cnation-ccm-list";
+        const CHOIR_COVER_SONGS_COL = "museok-choir-covers";
         // 어떤 곡을, 어떤 순서로 "커버송 듣기"에 보여줄지는 coverSongsConfig/main 문서의 ids 배열로 관리한다
         // (관리자모드에서 추가/삭제/순서변경 시 이 문서를 갱신 — 코드 수정/배포 불필요).
         // 이 설정 문서가 아직 한 번도 생성되지 않았을 때만(기존 서비스 초기 상태) 아래 기본값을 사용한다.
@@ -1353,6 +1358,16 @@
             return DEFAULT_COVER_SONG_IDS;
         }
 
+        // 곡 id가 성가대 전용 컬렉션(CHOIR_COVER_SONGS_COL)에 있는지 먼저 보고, 없으면
+        // 공유 컬렉션(COVER_SONGS_COL)에서 찾는다 — 이 앱의 "커버송 듣기" 목록은 두 출처가
+        // 섞여 있을 수 있으므로(직접 업로드한 성가대 전용 곡 + cnation-ccm-list에서 고른 일반 곡),
+        // id 하나하나가 어느 쪽에 저장돼 있는지 매번 이렇게 확인한다.
+        async function getCoverSongDocById(id) {
+            const choirSnap = await getDoc(doc(db, CHOIR_COVER_SONGS_COL, id));
+            if (choirSnap.exists()) return choirSnap;
+            return getDoc(doc(db, COVER_SONGS_COL, id));
+        }
+
         // 곡은 항상 등록되어 있다는 전제이므로, 실패는 성공할 때까지 재시도한다.
         // (cnation-ccm-list 앱에서 같은 이유로 겪었던 "네트워크가 스트리밍 연결을 막아 요청이
         //  응답도 에러도 없이 매달리는" 문제를 피하기 위해 각 시도에 타임아웃을 둔다.)
@@ -1377,7 +1392,7 @@
                     }
 
                     const snaps = await coverSongsWithTimeout(
-                        Promise.all(ids.map(id => getDoc(doc(db, COVER_SONGS_COL, id)))),
+                        Promise.all(ids.map(id => getCoverSongDocById(id))),
                         8000
                     );
                     if (myToken !== coverSongsLoadToken) return;
@@ -1978,7 +1993,7 @@
                     title, creationDate: date, mp3Url, imageUrl, thumbnailUrl: imageUrl,
                     creator: '', type: '성가대 커버', createdAt: serverTimestamp()
                 };
-                const newDocRef = await addDoc(collection(db, COVER_SONGS_COL), newSongData);
+                const newDocRef = await addDoc(collection(db, CHOIR_COVER_SONGS_COL), newSongData);
 
                 coverSongsCache = [{ id: newDocRef.id, ...newSongData }, ...coverSongsCache]; // 새로 추가한 곡이 위로
                 await saveCoverSongsOrder();
