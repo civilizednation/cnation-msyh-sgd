@@ -1526,7 +1526,6 @@
                 ? `${playlistBar}<audio id="coverSongAudio" controls class="w-full mt-2"><source src="${escapeHtml(song.mp3Url)}" type="${audioMimeType}"></audio>
                    ${loopToggleHtml}`
                 : '';
-            const dateStr = song.creationDate ? song.creationDate.split('-').join('. ') + '.' : '';
             // 캔버스는 앨범 이미지와 동일한 전체 정사각형 크기로 두고, 그릴 때만 좌표를 하단 15%
             // 띠로 이동(translate)시킨다 — 퍼센트 높이(h-[15%])로 절대위치시키는 방식은 일부
             // 기기에서 자리를 못 잡아 이미지 하단이 흰색으로 덮이는 문제가 있었다.
@@ -1548,11 +1547,7 @@
             document.getElementById('coverSongDetailContent').innerHTML = `
                 ${coverBlockHtml}
                 <div class="p-6">
-                    <div class="flex justify-between items-start mb-1">
-                        <h2 class="text-2xl font-bold text-gray-800">${escapeHtml(song.title || '')}</h2>
-                        <span class="text-xs text-gray-500 mt-2 font-medium shrink-0">${dateStr}</span>
-                    </div>
-                    <p class="text-sm text-gray-500 mb-4">작사/작곡: ${escapeHtml(song.creator || '')} | ${escapeHtml(song.type || '')}</p>
+                    <h2 class="text-lg font-bold text-gray-800 truncate mb-4">${escapeHtml(song.title || '')}</h2>
                     ${audioPlayer}${ytEmbed}
                     <div class="space-y-4 mt-6">
                         ${song.desc ? `<div><h4 class="text-[11px] font-bold text-indigo-600 mb-1 tracking-widest uppercase">📖 곡 설명 / 말씀</h4><p class="text-sm text-gray-700 bg-gray-50 p-4 rounded-xl leading-relaxed whitespace-pre-line">${escapeHtml(song.desc)}</p></div>` : ''}
