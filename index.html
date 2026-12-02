@@ -2348,13 +2348,27 @@
             const title = document.getElementById('choirVideoUploadTitle').value.trim();
             if (!date) { alert('날짜를 선택해주세요.'); return; }
             const remainingSlots = choirVideoSlots.filter(s => !s.markDeleted);
-            if (!remainingSlots.some(s => s.existingUrl || s.file)) { alert('영상을 최소 1개 선택해주세요.'); return; }
+            const hasAnyVideo = remainingSlots.some(s => s.existingUrl || s.file);
+            // choirVideoSlots는 삭제 예약된 슬롯도 그대로 갖고 있으므로(existingUrl은 안 지워짐),
+            // 편집 중이던 날짜에 기존 영상이 하나라도 있었는지는 여기서 확인할 수 있다.
+            const hadExistingVideo = choirVideoSlots.some(s => s.existingUrl);
+            if (!hasAnyVideo) {
+                if (!hadExistingVideo) { alert('영상을 최소 1개 선택해주세요.'); return; }
+                if (!confirm('남은 영상이 없습니다. 이 날짜의 영상 등록을 전체 삭제하시겠습니까?')) return;
+            }
             const oversized = remainingSlots.find(s => s.file && s.file.size > MAX_CHOIR_VIDEO_FILE_SIZE);
             if (oversized) { alert('영상 파일은 1개당 최대 50MB까지 업로드할 수 있습니다.'); return; }
 
             const btn = document.getElementById('choirVideoUploadBtn');
             btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> 업로드 중...'; btn.disabled = true;
             try {
+                if (!hasAnyVideo) {
+                    await deleteDoc(doc(db, CHOIR_VIDEOS_COL, date));
+                    closeChoirVideoUploadModal();
+                    alert('삭제되었습니다.');
+                    await openChoirVideos();
+                    return;
+                }
                 const videos = [];
                 for (let i = 0; i < remainingSlots.length; i++) {
                     const slot = remainingSlots[i];
