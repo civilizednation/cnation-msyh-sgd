@@ -2068,6 +2068,14 @@
             return { existingUrl: null, existingThumb: null, file: null, markDeleted: false };
         }
 
+        function formatDateWithWeekday(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return dateStr.split('-').join('. ') + '.';
+            const weekday = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+            return `${dateStr.split('-').join('. ')}. (${weekday})`;
+        }
+
         window.openChoirVideos = async () => {
             document.getElementById('homeView').classList.add('hidden');
             document.getElementById('choirVideosView').classList.remove('hidden');
@@ -2103,7 +2111,7 @@
                     const thumb = firstVideo && firstVideo.thumbnailUrl
                         ? `<img src="${escapeHtml(firstVideo.thumbnailUrl)}" loading="lazy" class="w-16 h-16 rounded-2xl object-cover shadow-sm shrink-0" alt="">`
                         : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-700 text-white flex items-center justify-center shrink-0"><i class="fas fa-video text-xl"></i></div>`;
-                    const dateStr = entry.date ? entry.date.split('-').join('. ') + '.' : '';
+                    const dateStr = formatDateWithWeekday(entry.date);
                     return `
                         <button onclick="openChoirVideoDetail('${entry.id}')"
                             class="group w-full flex items-center gap-4 p-3 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_10px_20px_-10px_rgba(13,148,136,0.15)] hover:shadow-[0_15px_30px_-10px_rgba(13,148,136,0.35)] border-2 border-white hover:border-teal-200 transition-all text-left">
@@ -2133,7 +2141,7 @@
             const videos = entry.videos || [];
             const content = document.getElementById('choirVideoDetailContent');
             content.innerHTML = `
-                <p class="text-white/70 text-sm font-bold text-center mb-2">${escapeHtml(entry.date || '')}${entry.title ? ' · ' + escapeHtml(entry.title) : ''}</p>
+                <p class="text-white/70 text-sm font-bold text-center mb-2">${escapeHtml(formatDateWithWeekday(entry.date))}${entry.title ? ' · ' + escapeHtml(entry.title) : ''}</p>
                 ${videos.map((v, idx) => `
                     <div class="bg-black rounded-2xl overflow-hidden shadow-lg">
                         ${videos.length > 1 ? `<p class="text-white/60 text-xs font-bold px-3 pt-3">${idx + 1}번 영상</p>` : ''}
@@ -2268,23 +2276,35 @@
         }
 
         // 영상 파일의 첫 장면을 캔버스로 캡처해 작은 썸네일(jpg) Blob을 만든다.
-        // 일부 환경에서 seeked 이벤트가 오지 않을 수 있어 타임아웃이 지나면 조용히 포기(null)한다.
+        // 아이폰 사파리 등 일부 환경에서는 currentTime만 바꿔서는(seek) 프레임이 실제로
+        // 디코딩되지 않아 캔버스가 빈 화면으로 캡처되는 경우가 있다 — 그래서 우선 잠깐
+        // 재생했다가 멈추는 방식(play → pause)으로 먼저 시도하고, 재생이 막히면(자동재생
+        // 정책 등) currentTime seek 방식으로 넘어간다. 또한 videoEl을 문서에 붙여둬야
+        // (붙이지 않으면) 일부 브라우저에서 디코딩 자체가 되지 않는 문제도 피한다.
+        // 그래도 실패하면 타임아웃이 지나 조용히 포기(null)한다 — 캡처 실패가 저장 자체를
+        // 막아서는 안 되기 때문.
         function generateVideoThumbnail(file) {
             return new Promise((resolve) => {
                 try {
                     const videoEl = document.createElement('video');
-                    videoEl.preload = 'metadata';
+                    videoEl.preload = 'auto';
                     videoEl.muted = true;
-                    videoEl.playsInline = true;
+                    videoEl.setAttribute('muted', '');
+                    videoEl.setAttribute('playsinline', '');
+                    videoEl.setAttribute('webkit-playsinline', '');
+                    videoEl.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;';
+                    document.body.appendChild(videoEl);
+
                     const url = URL.createObjectURL(file);
                     let settled = false;
-                    const finish = (result) => { if (settled) return; settled = true; URL.revokeObjectURL(url); resolve(result); };
-                    videoEl.onerror = () => finish(null);
-                    videoEl.onloadeddata = () => {
-                        try { videoEl.currentTime = Math.min(0.1, (videoEl.duration || 1) / 2); }
-                        catch (e) { finish(null); }
+                    const finish = (result) => {
+                        if (settled) return;
+                        settled = true;
+                        URL.revokeObjectURL(url);
+                        videoEl.remove();
+                        resolve(result);
                     };
-                    videoEl.onseeked = () => {
+                    const capture = () => {
                         try {
                             const canvas = document.createElement('canvas');
                             const ratio = (videoEl.videoHeight && videoEl.videoWidth) ? (videoEl.videoHeight / videoEl.videoWidth) : 0.5625;
@@ -2295,7 +2315,24 @@
                             canvas.toBlob((blob) => finish(blob), 'image/jpeg', 0.7);
                         } catch (e) { finish(null); }
                     };
+                    const seekFallback = () => {
+                        try { videoEl.currentTime = Math.min(0.1, (videoEl.duration || 1) / 2); }
+                        catch (e) { finish(null); }
+                    };
+
+                    videoEl.onerror = () => finish(null);
+                    videoEl.onseeked = capture;
+                    videoEl.onloadeddata = () => {
+                        const playPromise = videoEl.play();
+                        if (playPromise && typeof playPromise.then === 'function') {
+                            playPromise.then(() => { setTimeout(() => { videoEl.pause(); capture(); }, 150); })
+                                .catch(() => seekFallback());
+                        } else {
+                            setTimeout(() => { videoEl.pause(); capture(); }, 150);
+                        }
+                    };
                     videoEl.src = url;
+                    videoEl.load();
                 } catch (e) { resolve(null); }
             });
         }
