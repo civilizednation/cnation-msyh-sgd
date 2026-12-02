@@ -450,6 +450,18 @@
                             <i
                                 class="fas fa-chevron-right text-indigo-300 group-hover:text-indigo-500 transition-colors"></i>
                         </button>
+                        <button onclick="openChoirVideos()"
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(13,148,136,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(13,148,136,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-teal-200">
+                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                                <div
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-inner">
+                                    <i class="fas fa-video text-xl"></i>
+                                </div>
+                                성가대 영상 보기
+                            </span>
+                            <i
+                                class="fas fa-chevron-right text-teal-300 group-hover:text-teal-500 transition-colors"></i>
+                        </button>
                     </div>
 
                     <div class="mt-4 pt-1">
@@ -1018,6 +1030,93 @@
             </div>
         </div>
 
+        <div id="choirVideosView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
+            <div
+                class="bg-gradient-to-r from-teal-600 to-teal-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-teal-500">
+                <button onclick="goHome()"
+                    class="w-10 h-10 rounded-full bg-white/20 text-white hover:bg-white/40 hover:scale-110 transition-all flex items-center justify-center font-bold">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 class="font-black text-lg tracking-tight drop-shadow-md">성가대 영상 보기</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="flex-1 px-3 md:px-5 max-w-2xl mx-auto w-full z-0">
+                <div id="choirVideosList" class="space-y-3"></div>
+                <div class="text-center mt-5">
+                    <button id="choirVideosMoreBtn" onclick="showMoreChoirVideos()"
+                        class="hidden px-6 py-3 rounded-2xl bg-teal-50 text-teal-600 font-black border-2 border-teal-100 hover:bg-teal-100 transition-all">
+                        <i class="fas fa-angle-down mr-1"></i> 더 보기
+                    </button>
+                </div>
+                <div class="text-center mt-8">
+                    <button onclick="openChoirVideoUploadModal()"
+                        class="text-[11px] text-stone-300 hover:text-teal-500 font-bold underline decoration-dotted transition-colors">영상
+                        등록</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="choirVideoUploadModal"
+            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            <div
+                class="bg-teal-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-teal-700">
+                <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">성가대 영상 등록</h3>
+                <button onclick="closeChoirVideoUploadModal()"
+                    class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto bg-white p-5 space-y-5">
+                <div>
+                    <label class="block text-sm font-black text-teal-600 mb-2">날짜</label>
+                    <input type="date" id="choirVideoUploadDate" onchange="onChoirVideoUploadDateChanged()"
+                        class="block w-full max-w-[200px] min-w-0 bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-amber-900 font-bold text-base cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-sm font-black text-teal-600 mb-2">곡 제목</label>
+                    <input type="text" id="choirVideoUploadTitle" placeholder="예: 내 너를 붙들리라"
+                        class="block w-full bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-amber-900 font-bold text-base">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-sm font-black text-teal-600">영상 파일</label>
+                        <span id="choirVideoSlotCount" class="text-xs font-bold text-teal-400"></span>
+                    </div>
+                    <p class="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mb-3">
+                        <i class="fas fa-circle-info mr-1"></i>영상 1개당 최대 50MB까지 업로드할 수 있습니다. 용량이 넘으면
+                        녹화할 때 화질을 SD/720p 정도로 낮춰서 찍어주세요.
+                    </p>
+                    <div id="choirVideoSlotsArea" class="space-y-3"></div>
+                    <div class="flex gap-2 mt-3">
+                        <button type="button" onclick="addChoirVideoSlot()"
+                            class="flex-1 px-4 py-2.5 bg-teal-50 text-teal-600 text-sm font-black rounded-xl border-2 border-teal-100 hover:bg-teal-100 transition-all">
+                            <i class="fas fa-plus mr-1"></i>영상 슬롯 추가 (최대 5개)
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white border-t border-stone-200 shrink-0">
+                <button id="choirVideoUploadBtn" onclick="saveChoirVideoEntry()"
+                    class="w-full py-3 rounded-2xl bg-teal-600 text-white font-black shadow-md hover:bg-teal-700 transition-all">
+                    저장
+                </button>
+            </div>
+        </div>
+
+        <div id="choirVideoDetailModal"
+            class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col transition-all duration-300">
+            <div
+                class="bg-teal-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-teal-700">
+                <h3 id="choirVideoDetailTitle" class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">
+                    영상 보기</h3>
+                <button onclick="closeChoirVideoDetail()"
+                    class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="choirVideoDetailContent" class="flex-1 overflow-y-auto bg-black p-4 space-y-6"></div>
+        </div>
+
         <div id="statsView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
             <div
                 class="bg-gradient-to-r from-stone-600 to-stone-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-stone-500">
@@ -1202,6 +1301,7 @@
             document.getElementById('appsView').classList.add('hidden');
             document.getElementById('statsView').classList.add('hidden');
             document.getElementById('coverSongsView').classList.add('hidden');
+            document.getElementById('choirVideosView').classList.add('hidden');
             document.getElementById('pastDateSelector').classList.add('hidden');
             document.getElementById('practiceContainer').innerHTML = '';
             document.getElementById('homeView').classList.remove('hidden');
@@ -1949,6 +2049,355 @@
                 alert('업로드에 실패했습니다. 네트워크 상태를 확인하고 다시 시도해주세요.');
             } finally {
                 btn.innerHTML = '업로드 및 추가'; btn.disabled = false;
+            }
+        };
+
+        // ===== 성가대 영상 보기 =====
+        // 매주 성가대 찬양 모습을 담은 영상(날짜당 최대 5개 슬롯)을 날짜 문서 하나로 저장한다.
+        // 목록은 날짜 내림차순(최신이 위)으로 5개씩 보여주고 "더 보기"로 5개씩 더 펼친다.
+        const CHOIR_VIDEOS_COL = "cnation-msyh-sgd-choir-videos";
+        const CHOIR_VIDEO_PAGE_SIZE = 5;
+        const MAX_CHOIR_VIDEO_SLOTS = 5;
+        const MAX_CHOIR_VIDEO_FILE_SIZE = 50 * 1024 * 1024; // 영상 1개당 50MB 제한
+        let choirVideosAll = [];
+        let choirVideosVisibleCount = CHOIR_VIDEO_PAGE_SIZE;
+        // choirVideoSlots[i] = { existingUrl, existingThumb, file, markDeleted } — 등록 모달이 열려있는 동안의 상태.
+        let choirVideoSlots = [];
+
+        function freshChoirVideoSlot() {
+            return { existingUrl: null, existingThumb: null, file: null, markDeleted: false };
+        }
+
+        function formatDateWithWeekday(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr + 'T00:00:00');
+            if (isNaN(d.getTime())) return dateStr.split('-').join('. ') + '.';
+            const weekday = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+            return `${dateStr.split('-').join('. ')}. (${weekday})`;
+        }
+
+        window.openChoirVideos = async () => {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('choirVideosView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            choirVideosVisibleCount = CHOIR_VIDEO_PAGE_SIZE;
+            document.getElementById('choirVideosList').innerHTML =
+                '<p class="text-center text-teal-500 font-bold py-10"><i class="fas fa-spinner fa-spin mr-2"></i>영상 목록을 불러오는 중...</p>';
+            try {
+                const snap = await getDocs(query(collection(db, CHOIR_VIDEOS_COL)));
+                const entries = [];
+                snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+                entries.sort((a, b) => (b.date || b.id || '').localeCompare(a.date || a.id || ''));
+                choirVideosAll = entries;
+            } catch (e) {
+                console.error('성가대 영상 목록 로드 에러:', e);
+                choirVideosAll = [];
+                document.getElementById('choirVideosList').innerHTML =
+                    '<p class="text-center text-red-400 font-bold py-10">목록을 불러오지 못했습니다.</p>';
+                document.getElementById('choirVideosMoreBtn').classList.add('hidden');
+                return;
+            }
+            renderChoirVideosList();
+        };
+
+        function renderChoirVideosList() {
+            const list = document.getElementById('choirVideosList');
+            const visible = choirVideosAll.slice(0, choirVideosVisibleCount);
+            if (visible.length === 0) {
+                list.innerHTML = '<p class="text-center text-stone-400 font-bold py-10">등록된 영상이 아직 없습니다.</p>';
+            } else {
+                list.innerHTML = visible.map(entry => {
+                    const firstVideo = entry.videos && entry.videos[0];
+                    const thumb = firstVideo && firstVideo.thumbnailUrl
+                        ? `<img src="${escapeHtml(firstVideo.thumbnailUrl)}" loading="lazy" class="w-16 h-16 rounded-2xl object-cover shadow-sm shrink-0" alt="">`
+                        : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-700 text-white flex items-center justify-center shrink-0"><i class="fas fa-video text-xl"></i></div>`;
+                    const dateStr = formatDateWithWeekday(entry.date);
+                    return `
+                        <button onclick="openChoirVideoDetail('${entry.id}')"
+                            class="group w-full flex items-center gap-4 p-3 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_10px_20px_-10px_rgba(13,148,136,0.15)] hover:shadow-[0_15px_30px_-10px_rgba(13,148,136,0.35)] border-2 border-white hover:border-teal-200 transition-all text-left">
+                            ${thumb}
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs text-teal-500 font-bold truncate"><i class="fas fa-calendar-days mr-1"></i>${dateStr}</p>
+                                <h3 class="font-black text-amber-900 text-base truncate">${escapeHtml(entry.title || '')}</h3>
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-500 flex items-center justify-center shrink-0 group-hover:bg-teal-600 group-hover:text-white transition-all">
+                                <i class="fas fa-play text-xs ml-0.5"></i>
+                            </div>
+                        </button>`;
+                }).join('');
+            }
+            document.getElementById('choirVideosMoreBtn').classList.toggle('hidden', choirVideosVisibleCount >= choirVideosAll.length);
+        }
+
+        window.showMoreChoirVideos = () => {
+            choirVideosVisibleCount += CHOIR_VIDEO_PAGE_SIZE;
+            renderChoirVideosList();
+        };
+
+        window.openChoirVideoDetail = (id) => {
+            const entry = choirVideosAll.find(e => e.id === id);
+            if (!entry) return;
+            document.getElementById('choirVideoDetailTitle').textContent = entry.title || entry.date || '영상 보기';
+            const videos = entry.videos || [];
+            const content = document.getElementById('choirVideoDetailContent');
+            content.innerHTML = `
+                <p class="text-white/70 text-sm font-bold text-center mb-2">${escapeHtml(formatDateWithWeekday(entry.date))}${entry.title ? ' · ' + escapeHtml(entry.title) : ''}</p>
+                ${videos.map((v, idx) => `
+                    <div class="bg-black rounded-2xl overflow-hidden shadow-lg">
+                        ${videos.length > 1 ? `<p class="text-white/60 text-xs font-bold px-3 pt-3">${idx + 1}번 영상</p>` : ''}
+                        <video src="${escapeHtml(v.url)}" controls playsinline class="w-full max-h-[70vh] bg-black"${v.thumbnailUrl ? ` poster="${escapeHtml(v.thumbnailUrl)}"` : ''}></video>
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('choirVideoDetailModal').classList.remove('hidden');
+        };
+
+        window.closeChoirVideoDetail = () => {
+            const modal = document.getElementById('choirVideoDetailModal');
+            modal.classList.add('hidden');
+            modal.querySelectorAll('video').forEach(v => v.pause());
+            document.getElementById('choirVideoDetailContent').innerHTML = '';
+        };
+
+        // ----- 영상 등록(관리) -----
+        window.openChoirVideoUploadModal = () => {
+            document.getElementById('choirVideoUploadDate').value = '';
+            document.getElementById('choirVideoUploadTitle').value = '';
+            choirVideoSlots = [freshChoirVideoSlot()];
+            renderChoirVideoSlots();
+            document.getElementById('choirVideoUploadModal').classList.remove('hidden');
+        };
+
+        window.closeChoirVideoUploadModal = () => {
+            document.getElementById('choirVideoUploadModal').classList.add('hidden');
+        };
+
+        // 날짜를 고르면: 그 날짜에 이미 등록된 영상이 있으면 편집 모드로 불러오고,
+        // 없으면 그 날짜의 주일 찬양 제목을 기본값으로 채워준다(수정 가능).
+        window.onChoirVideoUploadDateChanged = async () => {
+            const date = document.getElementById('choirVideoUploadDate').value;
+            if (!date) return;
+            try {
+                const existingSnap = await getDoc(doc(db, CHOIR_VIDEOS_COL, date));
+                if (existingSnap.exists()) {
+                    const data = existingSnap.data();
+                    document.getElementById('choirVideoUploadTitle').value = data.title || '';
+                    choirVideoSlots = (data.videos || []).map(v => ({ existingUrl: v.url, existingThumb: v.thumbnailUrl || null, file: null, markDeleted: false }));
+                    if (choirVideoSlots.length === 0) choirVideoSlots = [freshChoirVideoSlot()];
+                    renderChoirVideoSlots();
+                    return;
+                }
+            } catch (e) { console.error('기존 영상 조회 에러:', e); }
+            try {
+                const weeklySnap = await getDoc(doc(db, WEEKLY_COL, date));
+                document.getElementById('choirVideoUploadTitle').value = weeklySnap.exists()
+                    ? getWeeklySongs(weeklySnap.data()).map(s => s.title).filter(Boolean).join(' / ')
+                    : '';
+            } catch (e) { console.error('주일 찬양 제목 조회 에러:', e); }
+            choirVideoSlots = [freshChoirVideoSlot()];
+            renderChoirVideoSlots();
+        };
+
+        window.addChoirVideoSlot = () => {
+            if (choirVideoSlots.length >= MAX_CHOIR_VIDEO_SLOTS) { alert(`영상은 최대 ${MAX_CHOIR_VIDEO_SLOTS}개까지 추가할 수 있습니다.`); return; }
+            choirVideoSlots.push(freshChoirVideoSlot());
+            renderChoirVideoSlots();
+        };
+
+        window.removeChoirVideoSlot = (idx) => {
+            if (choirVideoSlots.length <= 1) { alert('최소 1개의 영상 슬롯이 필요합니다.'); return; }
+            choirVideoSlots.splice(idx, 1);
+            renderChoirVideoSlots();
+        };
+
+        window.markChoirVideoSlotDeleted = (idx) => {
+            if (!confirm('등록된 영상을 삭제하시겠습니까?\n저장 버튼을 눌러야 실제로 적용됩니다.')) return;
+            choirVideoSlots[idx].markDeleted = true;
+            renderChoirVideoSlots();
+        };
+
+        window.undoDeleteChoirVideoSlot = (idx) => {
+            choirVideoSlots[idx].markDeleted = false;
+            renderChoirVideoSlots();
+        };
+
+        window.onChoirVideoSlotFileSelected = (idx, input) => {
+            const f = input.files[0];
+            if (f && f.size > MAX_CHOIR_VIDEO_FILE_SIZE) {
+                alert(`영상 파일은 1개당 최대 50MB까지 업로드할 수 있습니다.\n선택한 파일: ${(f.size / 1024 / 1024).toFixed(1)}MB`);
+                input.value = '';
+                choirVideoSlots[idx].file = null;
+                renderChoirVideoSlots();
+                return;
+            }
+            choirVideoSlots[idx].file = f || null;
+            renderChoirVideoSlots();
+        };
+
+        // 곡 입력 블록(renderSongSetupBlock)과 마찬가지로, 선택한 파일(File 객체)은 DOM이 아니라
+        // choirVideoSlots 배열(JS 메모리)에 보관해 둔다 — 그래야 다른 슬롯을 추가/삭제해 이 영역이
+        // 다시 그려져도 이미 선택한 파일이 사라지지 않는다.
+        function renderChoirVideoSlots() {
+            const area = document.getElementById('choirVideoSlotsArea');
+            area.innerHTML = choirVideoSlots.map((slot, idx) => {
+                const removeBtn = choirVideoSlots.length > 1
+                    ? `<button type="button" onclick="removeChoirVideoSlot(${idx})" class="w-9 h-9 shrink-0 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center"><i class="fas fa-trash text-sm"></i></button>`
+                    : '';
+                if (slot.markDeleted) {
+                    return `
+                        <div class="flex items-center gap-3 p-3 bg-stone-50 rounded-xl border-2 border-stone-200">
+                            <span class="flex-1 text-sm font-bold text-stone-400">${idx + 1}번 영상 — 저장 시 삭제됨</span>
+                            <button type="button" onclick="undoDeleteChoirVideoSlot(${idx})" class="text-xs font-black text-teal-600 underline">취소</button>
+                        </div>`;
+                }
+                if (slot.existingUrl) {
+                    const thumb = slot.existingThumb
+                        ? `<img src="${escapeHtml(slot.existingThumb)}" class="w-14 h-14 rounded-xl object-cover shrink-0" alt="">`
+                        : `<div class="w-14 h-14 rounded-xl bg-teal-100 text-teal-500 flex items-center justify-center shrink-0"><i class="fas fa-video"></i></div>`;
+                    return `
+                        <div class="flex items-center gap-3 p-3 bg-teal-50 rounded-xl border-2 border-teal-100">
+                            ${thumb}
+                            <span class="flex-1 text-sm font-black text-teal-700">${idx + 1}번 영상 (등록됨)</span>
+                            ${removeBtn || `<button type="button" onclick="markChoirVideoSlotDeleted(${idx})" class="w-9 h-9 shrink-0 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center"><i class="fas fa-trash text-sm"></i></button>`}
+                        </div>`;
+                }
+                const fileLabel = slot.file ? `${slot.file.name} (${(slot.file.size / 1024 / 1024).toFixed(1)}MB)` : '선택한 파일 없음';
+                return `
+                    <div class="flex items-center gap-3 p-3 bg-teal-50/50 rounded-xl border-2 border-teal-100">
+                        <div class="flex-1 min-w-0">
+                            <input type="file" accept="video/mp4,video/quicktime,video/*" onchange="onChoirVideoSlotFileSelected(${idx}, this)"
+                                class="w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-[0.75rem] file:border-0 file:font-black file:bg-white file:text-teal-600 cursor-pointer">
+                            <p class="text-xs font-bold text-stone-400 mt-1 truncate">${escapeHtml(fileLabel)} · 최대 50MB</p>
+                        </div>
+                        ${removeBtn}
+                    </div>`;
+            }).join('');
+            document.getElementById('choirVideoSlotCount').textContent = `${choirVideoSlots.length} / ${MAX_CHOIR_VIDEO_SLOTS}`;
+        }
+
+        // 영상 파일의 첫 장면을 캔버스로 캡처해 작은 썸네일(jpg) Blob을 만든다.
+        // 아이폰 사파리 등 일부 환경에서는 currentTime만 바꿔서는(seek) 프레임이 실제로
+        // 디코딩되지 않아 캔버스가 빈 화면으로 캡처되는 경우가 있다 — 그래서 우선 잠깐
+        // 재생했다가 멈추는 방식(play → pause)으로 먼저 시도하고, 재생이 막히면(자동재생
+        // 정책 등) currentTime seek 방식으로 넘어간다. 또한 videoEl을 문서에 붙여둬야
+        // (붙이지 않으면) 일부 브라우저에서 디코딩 자체가 되지 않는 문제도 피한다.
+        // 그래도 실패하면 타임아웃이 지나 조용히 포기(null)한다 — 캡처 실패가 저장 자체를
+        // 막아서는 안 되기 때문.
+        function generateVideoThumbnail(file) {
+            return new Promise((resolve) => {
+                try {
+                    const videoEl = document.createElement('video');
+                    videoEl.preload = 'auto';
+                    videoEl.muted = true;
+                    videoEl.setAttribute('muted', '');
+                    videoEl.setAttribute('playsinline', '');
+                    videoEl.setAttribute('webkit-playsinline', '');
+                    videoEl.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;';
+                    document.body.appendChild(videoEl);
+
+                    const url = URL.createObjectURL(file);
+                    let settled = false;
+                    const finish = (result) => {
+                        if (settled) return;
+                        settled = true;
+                        URL.revokeObjectURL(url);
+                        videoEl.remove();
+                        resolve(result);
+                    };
+                    const capture = () => {
+                        try {
+                            const canvas = document.createElement('canvas');
+                            const ratio = (videoEl.videoHeight && videoEl.videoWidth) ? (videoEl.videoHeight / videoEl.videoWidth) : 0.5625;
+                            canvas.width = 320;
+                            canvas.height = Math.round(320 * ratio);
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                            canvas.toBlob((blob) => finish(blob), 'image/jpeg', 0.7);
+                        } catch (e) { finish(null); }
+                    };
+                    const seekFallback = () => {
+                        try { videoEl.currentTime = Math.min(0.1, (videoEl.duration || 1) / 2); }
+                        catch (e) { finish(null); }
+                    };
+
+                    videoEl.onerror = () => finish(null);
+                    videoEl.onseeked = capture;
+                    videoEl.onloadeddata = () => {
+                        const playPromise = videoEl.play();
+                        if (playPromise && typeof playPromise.then === 'function') {
+                            playPromise.then(() => { setTimeout(() => { videoEl.pause(); capture(); }, 150); })
+                                .catch(() => seekFallback());
+                        } else {
+                            setTimeout(() => { videoEl.pause(); capture(); }, 150);
+                        }
+                    };
+                    videoEl.src = url;
+                    videoEl.load();
+                } catch (e) { resolve(null); }
+            });
+        }
+        function generateVideoThumbnailWithTimeout(file, ms = 4000) {
+            return Promise.race([
+                generateVideoThumbnail(file),
+                new Promise(resolve => setTimeout(() => resolve(null), ms)),
+            ]);
+        }
+
+        window.saveChoirVideoEntry = async () => {
+            const date = document.getElementById('choirVideoUploadDate').value;
+            const title = document.getElementById('choirVideoUploadTitle').value.trim();
+            if (!date) { alert('날짜를 선택해주세요.'); return; }
+            const remainingSlots = choirVideoSlots.filter(s => !s.markDeleted);
+            const hasAnyVideo = remainingSlots.some(s => s.existingUrl || s.file);
+            // choirVideoSlots는 삭제 예약된 슬롯도 그대로 갖고 있으므로(existingUrl은 안 지워짐),
+            // 편집 중이던 날짜에 기존 영상이 하나라도 있었는지는 여기서 확인할 수 있다.
+            const hadExistingVideo = choirVideoSlots.some(s => s.existingUrl);
+            if (!hasAnyVideo) {
+                if (!hadExistingVideo) { alert('영상을 최소 1개 선택해주세요.'); return; }
+                if (!confirm('남은 영상이 없습니다. 이 날짜의 영상 등록을 전체 삭제하시겠습니까?')) return;
+            }
+            const oversized = remainingSlots.find(s => s.file && s.file.size > MAX_CHOIR_VIDEO_FILE_SIZE);
+            if (oversized) { alert('영상 파일은 1개당 최대 50MB까지 업로드할 수 있습니다.'); return; }
+
+            const btn = document.getElementById('choirVideoUploadBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> 업로드 중...'; btn.disabled = true;
+            try {
+                if (!hasAnyVideo) {
+                    await deleteDoc(doc(db, CHOIR_VIDEOS_COL, date));
+                    closeChoirVideoUploadModal();
+                    alert('삭제되었습니다.');
+                    await openChoirVideos();
+                    return;
+                }
+                const videos = [];
+                for (let i = 0; i < remainingSlots.length; i++) {
+                    const slot = remainingSlots[i];
+                    if (slot.file) {
+                        const ext = slot.file.name.split('.').pop();
+                        const videoRef = ref(storage, `choir_videos/${date}_vid${i + 1}_${Date.now()}.${ext}`);
+                        await uploadBytes(videoRef, slot.file);
+                        const url = await getDownloadURL(videoRef);
+                        let thumbnailUrl = '';
+                        const thumbBlob = await generateVideoThumbnailWithTimeout(slot.file);
+                        if (thumbBlob) {
+                            const thumbRef = ref(storage, `choir_videos/${date}_vid${i + 1}_${Date.now()}_thumb.jpg`);
+                            await uploadBytes(thumbRef, thumbBlob);
+                            thumbnailUrl = await getDownloadURL(thumbRef);
+                        }
+                        videos.push({ url, thumbnailUrl });
+                    } else if (slot.existingUrl) {
+                        videos.push({ url: slot.existingUrl, thumbnailUrl: slot.existingThumb || '' });
+                    }
+                }
+                await setDoc(doc(db, CHOIR_VIDEOS_COL, date), { date, title, videos, updatedAt: serverTimestamp() });
+                closeChoirVideoUploadModal();
+                alert('저장되었습니다.');
+                await openChoirVideos();
+            } catch (e) {
+                console.error('성가대 영상 저장 에러:', e);
+                alert('저장에 실패했습니다. 네트워크 상태를 확인하고 다시 시도해주세요.');
+            } finally {
+                btn.innerHTML = '저장'; btn.disabled = false;
             }
         };
 
