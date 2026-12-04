@@ -286,20 +286,20 @@
     class="bg-gradient-to-br from-sky-50 via-blue-50 to-slate-50 font-sans text-slate-800 pb-24 relative min-h-screen selection:bg-sky-200">
 
     <div id="wechatOverlay"
-        class="hidden fixed inset-0 z-[9999] bg-amber-950/80 flex flex-col items-center pt-10 px-6 backdrop-blur-md overflow-y-auto pb-10">
+        class="hidden fixed inset-0 z-[9999] bg-blue-950/80 flex flex-col items-center pt-10 px-6 backdrop-blur-md overflow-y-auto pb-10">
         <div
-            class="w-full max-w-sm text-center mt-2 bg-white/95 rounded-[2.5rem] p-8 shadow-2xl relative animate-float border-2 border-amber-100">
+            class="w-full max-w-sm text-center mt-2 bg-white/95 rounded-[2.5rem] p-8 shadow-2xl relative animate-float border-2 border-blue-100">
             <div
-                class="absolute -top-12 right-0 bg-yellow-400 w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-xl rotate-45">
+                class="absolute -top-12 right-0 bg-indigo-400 w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-xl rotate-45">
                 <i class="fas fa-arrow-up text-3xl text-white"></i>
             </div>
-            <h2 class="text-2xl font-black mb-4 leading-tight text-amber-900 mt-2">우측 상단의<br>
+            <h2 class="text-2xl font-black mb-4 leading-tight text-blue-900 mt-2">우측 상단의<br>
                 <span
-                    class="bg-amber-50 px-4 py-2 rounded-2xl inline-block my-2 text-amber-700 border-2 border-amber-200 shadow-inner">···</span>
+                    class="bg-blue-50 px-4 py-2 rounded-2xl inline-block my-2 text-blue-700 border-2 border-blue-200 shadow-inner">···</span>
                 버튼 누르기
             </h2>
             <p
-                class="text-lg font-black text-white mb-6 bg-amber-500 inline-block px-5 py-3 rounded-2xl shadow-[0_8px_20px_rgba(217,119,6,0.4)]">
+                class="text-lg font-black text-white mb-6 bg-blue-500 inline-block px-5 py-3 rounded-2xl shadow-[0_8px_20px_rgba(2,132,199,0.4)]">
                 '기본 브라우저에서 열기' 🍁
             </p>
             <div class="bg-red-50 p-5 rounded-3xl text-left w-full mb-6 border-2 border-red-100 shadow-sm">
@@ -310,7 +310,7 @@
                 </p>
             </div>
             <button onclick="closeWechatOverlay()"
-                class="w-full px-6 py-4 bg-orange-50 hover:bg-orange-100 text-orange-600 text-sm font-black rounded-2xl transition shadow-inner border-2 border-orange-200">
+                class="w-full px-6 py-4 bg-sky-50 hover:bg-sky-100 text-sky-600 text-sm font-black rounded-2xl transition shadow-inner border-2 border-sky-200">
                 무시하고 그냥 위챗에서 열기
             </button>
         </div>
@@ -380,10 +380,10 @@
                 <div class="w-full max-w-2xl">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                         <button onclick="openPractice('이번주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-sky-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between border-2 border-white border-b-[3px] border-b-sky-100 hover:border-sky-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-sky-100 text-sky-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(2,132,199,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-sun text-xl"></i>
                                 </div>
                                 이번주 곡 연습
@@ -391,10 +391,10 @@
                             <i class="fas fa-chevron-right text-sky-300 group-hover:text-sky-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('다음주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-sky-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between border-2 border-white border-b-[3px] border-b-sky-100 hover:border-sky-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-sky-100 text-sky-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(2,132,199,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-wind text-xl"></i>
                                 </div>
                                 다음주 곡 연습
@@ -403,10 +403,10 @@
                                 class="fas fa-chevron-right text-sky-300 group-hover:text-sky-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('이번주_다음주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(71,85,105,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-slate-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(71,85,105,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white border-b-[3px] border-b-slate-100 hover:border-slate-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-slate-100 text-slate-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-slate-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-slate-400 to-slate-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(71,85,105,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-snowflake text-xl"></i>
                                 </div>
                                 이번주 + 다음주 연습
@@ -415,10 +415,10 @@
                                 class="fas fa-chevron-right text-slate-300 group-hover:text-slate-500 transition-colors"></i>
                         </button>
                         <button onclick="openPastPractice()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(37,99,235,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(37,99,235,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-blue-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(37,99,235,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(37,99,235,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between border-2 border-white border-b-[3px] border-b-blue-100 hover:border-blue-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-blue-100 text-blue-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-blue-400 to-blue-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(37,99,235,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-history text-xl"></i>
                                 </div>
                                 기존 곡 연습
@@ -427,10 +427,10 @@
                                 class="fas fa-chevron-right text-blue-300 group-hover:text-blue-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('고정')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(124,58,237,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(124,58,237,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-violet-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(124,58,237,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(124,58,237,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between border-2 border-white border-b-[3px] border-b-violet-100 hover:border-violet-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-violet-100 text-violet-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-violet-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-violet-400 to-violet-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(124,58,237,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-church text-xl"></i>
                                 </div>
                                 고정송 연습 (입례/기도/축도)
@@ -439,10 +439,10 @@
                                 class="fas fa-chevron-right text-violet-300 group-hover:text-violet-500 transition-colors"></i>
                         </button>
                         <button onclick="openCoverSongs()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(79,70,229,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(79,70,229,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-indigo-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(79,70,229,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(79,70,229,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white border-b-[3px] border-b-indigo-100 hover:border-indigo-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-indigo-400 to-indigo-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(79,70,229,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-headphones-simple text-xl"></i>
                                 </div>
                                 성가대곡 커버송, 리메이크곡 듣기
@@ -451,10 +451,10 @@
                                 class="fas fa-chevron-right text-indigo-300 group-hover:text-indigo-500 transition-colors"></i>
                         </button>
                         <button onclick="openChoirVideos()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(13,148,136,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(13,148,136,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-teal-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(13,148,136,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(13,148,136,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white border-b-[3px] border-b-teal-100 hover:border-teal-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-teal-400 to-teal-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(13,148,136,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-video text-xl"></i>
                                 </div>
                                 성가대 영상 보기
@@ -466,10 +466,10 @@
 
                     <div class="mt-4 pt-1">
                         <button onclick="openApps()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(8,145,178,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-cyan-200">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.2)] hover:shadow-[0_25px_40px_-15px_rgba(8,145,178,0.45)] hover:-transtone-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-between border-2 border-white border-b-[3px] border-b-cyan-100 hover:border-cyan-200 active:border-b-2">
                             <span class="flex items-center gap-3 text-cyan-700 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-cyan-100 text-cyan-700 flex items-center justify-center group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-gradient-to-br from-cyan-400 to-cyan-600 text-white flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_3px_8px_rgba(8,145,178,0.4),inset_0_1px_2px_rgba(255,255,255,0.5)]">
                                     <i class="fas fa-gamepad text-xl"></i>
                                 </div>
                                 cnation 제작 게임/앱
@@ -481,7 +481,7 @@
 
                     <div class="mt-4 pt-1">
                         <button onclick="openSetup()"
-                            class="w-full py-4 bg-gradient-to-r from-slate-900 to-blue-950 rounded-[1.5rem] shadow-[0_10px_20px_rgba(15,23,42,0.35)] text-white font-black hover:shadow-[0_15px_30px_rgba(15,23,42,0.5)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-center gap-3 border-b-4 border-slate-950 active:transtone-y-0 active:border-b-0">
+                            class="w-full py-4 bg-gradient-to-r from-slate-900 to-blue-950 rounded-[1.5rem] shadow-[0_10px_20px_rgba(15,23,42,0.35),inset_0_1px_1px_rgba(255,255,255,0.15)] text-white font-black hover:shadow-[0_15px_30px_rgba(15,23,42,0.5)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-center gap-3 border-b-4 border-slate-950 active:transtone-y-0 active:border-b-0">
                             <i class="fas fa-gear text-xl"></i> 관리자 설정 (링크/악보)
                         </button>
                     </div>
@@ -498,9 +498,9 @@
         </div>
 
         <div id="versionHistoryModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
-                class="bg-stone-800/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-stone-700">
+                class="bg-slate-800/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-slate-700">
                 <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">업데이트 기록</h3>
                 <button onclick="closeVersionHistory()"
                     class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
@@ -512,7 +512,7 @@
 
         <div id="practiceView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
             <div
-                class="bg-amber-600 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-amber-500">
+                class="bg-blue-600 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-blue-500">
                 <button onclick="goHome()"
                     class="w-10 h-10 rounded-full bg-white/20 text-white hover:bg-white/40 hover:scale-110 transition-all flex items-center justify-center font-bold">
                     <i class="fas fa-arrow-left"></i>
@@ -522,14 +522,14 @@
             </div>
 
             <div id="pastDateSelector"
-                class="hidden mx-3 md:mx-6 mb-3 bg-white p-3 rounded-[1.5rem] shadow-sm z-10 border-2 border-orange-100">
+                class="hidden mx-3 md:mx-6 mb-3 bg-white p-3 rounded-[1.5rem] shadow-sm z-10 border-2 border-sky-100">
                 <div class="max-w-xl mx-auto relative">
                     <select id="pastDateDropdown"
-                        class="w-full bg-orange-50 border-2 border-orange-100 rounded-2xl px-6 py-4 text-center font-black text-amber-900 focus:outline-none focus:border-amber-400 focus:bg-white transition-all appearance-none cursor-pointer shadow-inner text-lg"
+                        class="w-full bg-sky-50 border-2 border-sky-100 rounded-2xl px-6 py-4 text-center font-black text-blue-900 focus:outline-none focus:border-blue-400 focus:bg-white transition-all appearance-none cursor-pointer shadow-inner text-lg"
                         onchange="loadPastPractice()">
                         <option value="">날짜(일요일)를 선택하세요</option>
                     </select>
-                    <div class="pointer-events-none absolute inset-y-0 right-6 flex items-center text-amber-500">
+                    <div class="pointer-events-none absolute inset-y-0 right-6 flex items-center text-blue-500">
                         <i class="fas fa-chevron-down text-xl"></i>
                     </div>
                 </div>
@@ -539,7 +539,7 @@
 
         <div id="setupView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
             <div
-                class="bg-gradient-to-r from-stone-800/95 to-amber-900/95 backdrop-blur-2xl text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-[0_20px_40px_-10px_rgba(180,83,9,0.4)] sticky top-3 z-20 border border-white/20">
+                class="bg-gradient-to-r from-slate-800/95 to-blue-900/95 backdrop-blur-2xl text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-[0_20px_40px_-10px_rgba(15,23,42,0.4)] sticky top-3 z-20 border border-white/20">
                 <button onclick="goHome()"
                     class="w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white/30 hover:scale-110 transition-all flex items-center justify-center font-bold">
                     <i class="fas fa-arrow-left"></i>
@@ -550,10 +550,10 @@
 
             <div class="flex-1 px-3 md:px-5 space-y-5 overflow-y-auto max-w-4xl mx-auto w-full z-0">
                 <div
-                    class="bg-white/80 backdrop-blur-xl p-4 md:p-6 rounded-[1.5rem] shadow-[0_20px_50px_-15px_rgba(234,88,12,0.15)] border-2 border-white">
-                    <h3 class="font-black text-xl md:text-2xl text-amber-900 mb-4 flex items-center">
+                    class="bg-white/80 backdrop-blur-xl p-4 md:p-6 rounded-[1.5rem] shadow-[0_20px_50px_-15px_rgba(14,116,144,0.15)] border-2 border-white">
+                    <h3 class="font-black text-xl md:text-2xl text-blue-900 mb-4 flex items-center">
                         <div
-                            class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center mr-3 text-amber-600 shadow-inner">
+                            class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mr-3 text-blue-600 shadow-inner">
                             <i class="fas fa-calendar-alt text-2xl"></i>
                         </div>
                         주일 찬양 설정
@@ -561,20 +561,20 @@
                     <div class="space-y-5">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="min-w-0">
-                                <label class="block text-sm font-black text-amber-600 mb-2 ml-2">적용 날짜</label>
+                                <label class="block text-sm font-black text-blue-600 mb-2 ml-2">적용 날짜</label>
                                 <input type="date" id="setupDate"
-                                    class="block w-full max-w-[200px] min-w-0 bg-orange-50 border-2 border-orange-100 rounded-xl px-4 py-3 shadow-inner focus:bg-white focus:border-amber-400 outline-none transition-all text-amber-900 font-bold text-base cursor-pointer"
+                                    class="block w-full max-w-[200px] min-w-0 bg-sky-50 border-2 border-sky-100 rounded-xl px-4 py-3 shadow-inner focus:bg-white focus:border-blue-400 outline-none transition-all text-blue-900 font-bold text-base cursor-pointer"
                                     onchange="loadSetupForDate()">
                             </div>
                             <div class="min-w-0">
-                                <label class="block text-sm font-black text-amber-600 mb-2 ml-2">곡 수</label>
+                                <label class="block text-sm font-black text-blue-600 mb-2 ml-2">곡 수</label>
                                 <div class="flex items-center gap-2">
                                     <button type="button" onclick="changeSongCount(-1)"
-                                        class="w-11 h-11 shrink-0 rounded-xl bg-orange-100 text-orange-600 font-black text-xl hover:bg-orange-200 transition-all flex items-center justify-center">−</button>
+                                        class="w-11 h-11 shrink-0 rounded-xl bg-sky-100 text-sky-600 font-black text-xl hover:bg-sky-200 transition-all flex items-center justify-center">−</button>
                                     <input type="number" id="setupSongCount" value="1" min="1" max="10" readonly
-                                        class="w-16 text-center bg-orange-50 border-2 border-orange-100 rounded-xl px-2 py-3 shadow-inner text-amber-900 font-black text-base">
+                                        class="w-16 text-center bg-sky-50 border-2 border-sky-100 rounded-xl px-2 py-3 shadow-inner text-blue-900 font-black text-base">
                                     <button type="button" onclick="changeSongCount(1)"
-                                        class="w-11 h-11 shrink-0 rounded-xl bg-orange-100 text-orange-600 font-black text-xl hover:bg-orange-200 transition-all flex items-center justify-center">+</button>
+                                        class="w-11 h-11 shrink-0 rounded-xl bg-sky-100 text-sky-600 font-black text-xl hover:bg-sky-200 transition-all flex items-center justify-center">+</button>
                                 </div>
                             </div>
                         </div>
@@ -582,157 +582,157 @@
                         <div id="setupSongsContainer" class="space-y-5"></div>
 
                         <button onclick="saveWeeklyLinks()" id="saveWeeklyBtn"
-                            class="w-full mt-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(217,119,6,0.4)] hover:-transtone-y-1 hover:from-amber-600 hover:to-orange-600 transition-all duration-300 border-b-4 border-orange-700 active:transtone-y-0 active:border-b-0">
+                            class="w-full mt-6 py-4 bg-gradient-to-r from-blue-500 to-sky-500 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(2,132,199,0.4)] hover:-transtone-y-1 hover:from-blue-600 hover:to-sky-600 transition-all duration-300 border-b-4 border-sky-700 active:transtone-y-0 active:border-b-0">
                             <i class="fas fa-save mr-2"></i> 주일 찬양 및 악보 저장
                         </button>
 
                         <button type="button" onclick="openDateEditPanel()"
-                            class="w-full mt-3 py-3 bg-stone-100 text-stone-500 text-sm font-bold rounded-xl border-2 border-stone-200 shadow-sm hover:bg-stone-200 hover:text-stone-600 active:scale-[0.99] transition-all">
+                            class="w-full mt-3 py-3 bg-slate-100 text-slate-500 text-sm font-bold rounded-xl border-2 border-slate-200 shadow-sm hover:bg-slate-200 hover:text-slate-600 active:scale-[0.99] transition-all">
                             <i class="fas fa-right-left mr-1"></i>현재 설정 내용을 다른 날짜로 이동
                         </button>
-                        <div id="dateEditPanel" class="hidden mt-3 bg-amber-50 border-2 border-amber-200 rounded-[1.25rem] p-4 space-y-3">
-                            <p class="text-xs font-bold text-amber-600 leading-relaxed">
+                        <div id="dateEditPanel" class="hidden mt-3 bg-blue-50 border-2 border-blue-200 rounded-[1.25rem] p-4 space-y-3">
+                            <p class="text-xs font-bold text-blue-600 leading-relaxed">
                                 화면의 곡 정보를 아래 새 날짜로 옮깁니다. 기존(<span id="dateEditOldLabel" class="font-black"></span>) 데이터는 삭제됩니다.
                             </p>
                             <input type="date" id="setupDateEditTarget"
-                                class="block w-full max-w-[200px] min-w-0 bg-white border-2 border-amber-200 rounded-xl px-4 py-2.5 text-amber-900 font-bold text-base outline-none focus:border-amber-400">
+                                class="block w-full max-w-[200px] min-w-0 bg-white border-2 border-blue-200 rounded-xl px-4 py-2.5 text-blue-900 font-bold text-base outline-none focus:border-blue-400">
                             <div class="flex gap-2">
                                 <button type="button" onclick="closeDateEditPanel()"
-                                    class="flex-1 py-2.5 rounded-xl bg-white text-stone-600 border-2 border-stone-200 font-black text-sm">취소</button>
+                                    class="flex-1 py-2.5 rounded-xl bg-white text-slate-600 border-2 border-slate-200 font-black text-sm">취소</button>
                                 <button type="button" id="moveDateBtn" onclick="moveWeeklyDate()"
-                                    class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-black text-sm shadow-md">이동 저장</button>
+                                    class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 text-white font-black text-sm shadow-md">이동 저장</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl p-4 md:p-6 rounded-[1.5rem] shadow-[0_20px_50px_-15px_rgba(234,88,12,0.15)] border-2 border-white mt-5">
-                    <h3 class="font-black text-xl md:text-2xl text-amber-900 mb-3 flex items-center">
+                    class="bg-white/80 backdrop-blur-xl p-4 md:p-6 rounded-[1.5rem] shadow-[0_20px_50px_-15px_rgba(14,116,144,0.15)] border-2 border-white mt-5">
+                    <h3 class="font-black text-xl md:text-2xl text-blue-900 mb-3 flex items-center">
                         <div
-                            class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center mr-3 text-amber-600 shadow-inner">
+                            class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mr-3 text-blue-600 shadow-inner">
                             <i class="fas fa-church text-2xl"></i>
                         </div>
                         고정곡 링크 입력
                     </h3>
                     <p
-                        class="text-[13px] text-amber-600 font-bold mb-5 ml-2 bg-amber-50 inline-block px-4 py-2 rounded-xl border border-amber-100 shadow-sm">
+                        class="text-[13px] text-blue-600 font-bold mb-5 ml-2 bg-blue-50 inline-block px-4 py-2 rounded-xl border border-blue-100 shadow-sm">
                         한번 입력해두면 계속 유지됩니다.</p>
 
                     <div class="space-y-5">
-                        <div class="bg-orange-50/50 p-4 rounded-[1.5rem] border-2 border-orange-100 shadow-sm">
-                            <h4 class="text-lg font-black text-amber-700 mb-3 flex items-center">
+                        <div class="bg-sky-50/50 p-4 rounded-[1.5rem] border-2 border-sky-100 shadow-sm">
+                            <h4 class="text-lg font-black text-blue-700 mb-3 flex items-center">
                                 <div
-                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-amber-500">
+                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-blue-500">
                                     <i class="fas fa-music"></i>
                                 </div> 입례송
                             </h4>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-600 text-center">합창</span><input
+                                        class="w-12 text-xs font-black text-blue-600 text-center">합창</span><input
                                         type="text" id="setupIntroitFull"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-pink-500 text-center">소프</span><input
+                                        class="w-12 text-xs font-black text-cyan-500 text-center">소프</span><input
                                         type="text" id="setupIntroitSop"
-                                        class="min-w-0 flex-1 bg-white border-2 border-pink-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-pink-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-cyan-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-cyan-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-orange-500 text-center">알토</span><input
+                                        class="w-12 text-xs font-black text-sky-500 text-center">알토</span><input
                                         type="text" id="setupIntroitAlto"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-orange-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-sky-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-yellow-600 text-center">테너</span><input
+                                        class="w-12 text-xs font-black text-indigo-600 text-center">테너</span><input
                                         type="text" id="setupIntroitTenor"
-                                        class="min-w-0 flex-1 bg-white border-2 border-yellow-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-yellow-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-indigo-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-indigo-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-500 text-center">베이스</span><input
+                                        class="w-12 text-xs font-black text-blue-500 text-center">베이스</span><input
                                         type="text" id="setupIntroitBass"
-                                        class="min-w-0 flex-1 bg-white border-2 border-amber-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-blue-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                             </div>
                         </div>
-                        <div class="bg-orange-50/50 p-4 rounded-[1.5rem] border-2 border-orange-100 shadow-sm">
-                            <h4 class="text-lg font-black text-amber-700 mb-3 flex items-center">
+                        <div class="bg-sky-50/50 p-4 rounded-[1.5rem] border-2 border-sky-100 shadow-sm">
+                            <h4 class="text-lg font-black text-blue-700 mb-3 flex items-center">
                                 <div
-                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-amber-500">
+                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-blue-500">
                                     <i class="fas fa-pray"></i>
                                 </div> 기도송
                             </h4>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-600 text-center">합창</span><input
+                                        class="w-12 text-xs font-black text-blue-600 text-center">합창</span><input
                                         type="text" id="setupPrayerFull"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-pink-500 text-center">소프</span><input
+                                        class="w-12 text-xs font-black text-cyan-500 text-center">소프</span><input
                                         type="text" id="setupPrayerSop"
-                                        class="min-w-0 flex-1 bg-white border-2 border-pink-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-pink-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-cyan-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-cyan-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-orange-500 text-center">알토</span><input
+                                        class="w-12 text-xs font-black text-sky-500 text-center">알토</span><input
                                         type="text" id="setupPrayerAlto"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-orange-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-sky-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-yellow-600 text-center">테너</span><input
+                                        class="w-12 text-xs font-black text-indigo-600 text-center">테너</span><input
                                         type="text" id="setupPrayerTenor"
-                                        class="min-w-0 flex-1 bg-white border-2 border-yellow-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-yellow-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-indigo-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-indigo-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-500 text-center">베이스</span><input
+                                        class="w-12 text-xs font-black text-blue-500 text-center">베이스</span><input
                                         type="text" id="setupPrayerBass"
-                                        class="min-w-0 flex-1 bg-white border-2 border-amber-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-blue-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                             </div>
                         </div>
-                        <div class="bg-orange-50/50 p-4 rounded-[1.5rem] border-2 border-orange-100 shadow-sm">
-                            <h4 class="text-lg font-black text-amber-700 mb-3 flex items-center">
+                        <div class="bg-sky-50/50 p-4 rounded-[1.5rem] border-2 border-sky-100 shadow-sm">
+                            <h4 class="text-lg font-black text-blue-700 mb-3 flex items-center">
                                 <div
-                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-amber-500">
+                                    class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center mr-3 text-blue-500">
                                     <i class="fas fa-hands-blessing"></i>
                                 </div> 축도송
                             </h4>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-600 text-center">합창</span><input
+                                        class="w-12 text-xs font-black text-blue-600 text-center">합창</span><input
                                         type="text" id="setupBeneFull"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-pink-500 text-center">소프</span><input
+                                        class="w-12 text-xs font-black text-cyan-500 text-center">소프</span><input
                                         type="text" id="setupBeneSop"
-                                        class="min-w-0 flex-1 bg-white border-2 border-pink-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-pink-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-cyan-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-cyan-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-orange-500 text-center">알토</span><input
+                                        class="w-12 text-xs font-black text-sky-500 text-center">알토</span><input
                                         type="text" id="setupBeneAlto"
-                                        class="min-w-0 flex-1 bg-white border-2 border-orange-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-orange-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-sky-200 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-sky-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-yellow-600 text-center">테너</span><input
+                                        class="w-12 text-xs font-black text-indigo-600 text-center">테너</span><input
                                         type="text" id="setupBeneTenor"
-                                        class="min-w-0 flex-1 bg-white border-2 border-yellow-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-yellow-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-indigo-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-indigo-400 outline-none font-bold">
                                 </div>
                                 <div class="flex items-center gap-3"><span
-                                        class="w-12 text-xs font-black text-amber-500 text-center">베이스</span><input
+                                        class="w-12 text-xs font-black text-blue-500 text-center">베이스</span><input
                                         type="text" id="setupBeneBass"
-                                        class="min-w-0 flex-1 bg-white border-2 border-amber-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-amber-400 outline-none font-bold">
+                                        class="min-w-0 flex-1 bg-white border-2 border-blue-100 rounded-xl px-3 py-2 text-sm shadow-inner focus:border-blue-400 outline-none font-bold">
                                 </div>
                             </div>
                         </div>
 
                         <button onclick="saveFixedLinks()" id="saveFixedBtn"
-                            class="w-full mt-6 py-4 bg-amber-900 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(180,83,9,0.4)] hover:-transtone-y-1 hover:bg-amber-950 transition-all duration-300 border-b-4 border-stone-900 active:transtone-y-0 active:border-b-0">
+                            class="w-full mt-6 py-4 bg-blue-900 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(15,23,42,0.4)] hover:-transtone-y-1 hover:bg-blue-950 transition-all duration-300 border-b-4 border-slate-900 active:transtone-y-0 active:border-b-0">
                             <i class="fas fa-save mr-2"></i> 고정곡 저장
                         </button>
 
                         <button onclick="openStats()"
-                            class="w-full mt-3 py-4 bg-stone-500 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(120,113,108,0.3)] hover:-transtone-y-1 hover:bg-stone-600 transition-all duration-300 border-b-4 border-stone-700 active:transtone-y-0 active:border-b-0">
+                            class="w-full mt-3 py-4 bg-slate-500 text-white text-lg font-black rounded-[1.5rem] shadow-[0_15px_30px_rgba(71,85,105,0.3)] hover:-transtone-y-1 hover:bg-slate-600 transition-all duration-300 border-b-4 border-slate-700 active:transtone-y-0 active:border-b-0">
                             <i class="fas fa-chart-column mr-2"></i> 통계
                         </button>
                     </div>
@@ -742,7 +742,7 @@
 
         <div id="appsView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
             <div
-                class="bg-gradient-to-r from-orange-600 to-amber-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-orange-500">
+                class="bg-gradient-to-r from-sky-600 to-blue-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-sky-500">
                 <button onclick="goHome()"
                     class="w-10 h-10 rounded-full bg-white/20 text-white hover:bg-white/40 hover:scale-110 transition-all flex items-center justify-center font-bold">
                     <i class="fas fa-arrow-left"></i>
@@ -753,56 +753,56 @@
 
             <div class="flex-1 px-3 md:px-5 space-y-4 max-w-2xl mx-auto w-full z-0">
                 <p
-                    class="text-center text-sm font-bold text-orange-600 bg-orange-50 border-2 border-orange-100 rounded-2xl px-4 py-3 shadow-sm">
+                    class="text-center text-sm font-bold text-sky-600 bg-sky-50 border-2 border-sky-100 rounded-2xl px-4 py-3 shadow-sm">
                     <i class="fas fa-circle-info mr-1"></i> 눌러서 실행하면 새 창(탭)으로 열립니다.
                 </p>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-folder-open text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">CCM 관리 프로그램</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">자작 CCM 목록/자료 관리</p>
+                            <h3 class="font-black text-blue-900 text-lg">CCM 관리 프로그램</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">자작 CCM 목록/자료 관리</p>
                         </div>
                     </div>
                     <a href="https://cnation-ccm-list.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-blue-400 to-blue-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-500 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-headphones text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">CCM 재생 플레이어</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">자작 CCM 재생기</p>
+                            <h3 class="font-black text-blue-900 text-lg">CCM 재생 플레이어</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">자작 CCM 재생기</p>
                         </div>
                     </div>
                     <a href="https://cnation-ccm-list.vercel.app/player/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-orange-400 to-orange-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-sky-400 to-sky-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
                             class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-500 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-book-open text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">cnation 만화책방</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">자작 웹 만화책 뷰어</p>
+                            <h3 class="font-black text-blue-900 text-lg">cnation 만화책방</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">자작 웹 만화책 뷰어</p>
                         </div>
                     </div>
                     <a href="https://cnation-mh.vercel.app/" target="_blank" rel="noopener noreferrer"
@@ -812,80 +812,80 @@
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-500 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-500 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-fish text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">cnation 붕어빵 타이쿤</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">겨울 골목 붕어빵 가게 운영 타이쿤 게임</p>
+                            <h3 class="font-black text-blue-900 text-lg">cnation 붕어빵 타이쿤</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">겨울 골목 붕어빵 가게 운영 타이쿤 게임</p>
                         </div>
                     </div>
                     <a href="https://cnation-bb.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-pink-400 to-pink-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-cyan-400 to-cyan-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-red-100 text-red-500 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-500 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-chess-rook text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">cnation Tower Defence (아르카 방어전)</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">영웅을 길목에 세워 수정을 지키는 3D 타워 디펜스</p>
+                            <h3 class="font-black text-blue-900 text-lg">cnation Tower Defence (아르카 방어전)</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">영웅을 길목에 세워 수정을 지키는 3D 타워 디펜스</p>
                         </div>
                     </div>
                     <a href="https://cnation-td.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-red-400 to-red-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-indigo-400 to-indigo-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-500 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-drum text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">4x4 Drum</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">리듬 드럼 게임</p>
+                            <h3 class="font-black text-blue-900 text-lg">4x4 Drum</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">리듬 드럼 게임</p>
                         </div>
                     </div>
                     <a href="https://cnation-4x4drum.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-rose-400 to-rose-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-blue-400 to-blue-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
-                            class="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center shrink-0 shadow-inner">
+                            class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-spell-check text-2xl"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-lg">영어단어 지렁이 게임</h3>
-                            <p class="text-sm text-amber-500 font-bold mt-0.5">영단어로 지렁이를 키우는 게임</p>
+                            <h3 class="font-black text-blue-900 text-lg">영어단어 지렁이 게임</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">영단어로 지렁이를 키우는 게임</p>
                         </div>
                     </div>
                     <a href="https://cnation-jgame.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        class="w-full py-3 bg-gradient-to-r from-indigo-400 to-indigo-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
 
                 <div class="pt-1">
                     <button onclick="goHome()"
-                        class="w-full py-3 px-3 rounded-xl bg-white text-orange-700 border-2 border-orange-100 font-black shadow-sm hover:bg-orange-50 transition-all flex items-center justify-center gap-2">
+                        class="w-full py-3 px-3 rounded-xl bg-white text-sky-700 border-2 border-sky-100 font-black shadow-sm hover:bg-sky-50 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-home"></i> 메인메뉴로 가기
                     </button>
                 </div>
@@ -913,7 +913,7 @@
                 <div id="coverSongsList" class="space-y-3"></div>
                 <div class="text-center mt-8">
                     <button onclick="openCoverSongsAdmin()"
-                        class="text-[11px] text-stone-300 hover:text-indigo-400 font-bold underline decoration-dotted transition-colors">곡추가(관리자모드)</button>
+                        class="text-[11px] text-slate-300 hover:text-indigo-400 font-bold underline decoration-dotted transition-colors">곡추가(관리자모드)</button>
                 </div>
             </div>
         </div>
@@ -935,7 +935,7 @@
                         <i class="fas fa-plus"></i> cnation-ccm-list에서 곡 추가
                     </button>
                     <button onclick="openCoverSongsUploadModal()"
-                        class="w-full py-3 rounded-2xl bg-amber-600 text-white font-black shadow-md hover:bg-amber-700 transition-all flex items-center justify-center gap-2">
+                        class="w-full py-3 rounded-2xl bg-blue-600 text-white font-black shadow-md hover:bg-blue-700 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-file-audio"></i> 음원 파일 직접 추가
                     </button>
                 </div>
@@ -944,9 +944,9 @@
         </div>
 
         <div id="coverSongsPickerModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
-                class="bg-amber-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-amber-700">
+                class="bg-blue-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-blue-700">
                 <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">곡 선택 (cnation-ccm-list)</h3>
                 <button onclick="closeCoverSongsPicker()"
                     class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
@@ -954,7 +954,7 @@
                 </button>
             </div>
             <div id="coverSongsPickerList" class="flex-1 overflow-y-auto bg-white p-4 space-y-2"></div>
-            <div class="p-4 bg-white border-t border-stone-200 shrink-0">
+            <div class="p-4 bg-white border-t border-slate-200 shrink-0">
                 <button onclick="addCheckedCoverSongs()"
                     class="w-full py-3 rounded-2xl bg-indigo-600 text-white font-black shadow-md hover:bg-indigo-700 transition-all">
                     선택한 곡 추가
@@ -963,9 +963,9 @@
         </div>
 
         <div id="coverSongsUploadModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
-                class="bg-amber-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-amber-700">
+                class="bg-blue-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-blue-700">
                 <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">음원 파일 직접 추가</h3>
                 <button onclick="closeCoverSongsUploadModal()"
                     class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
@@ -976,19 +976,19 @@
                 <div>
                     <label class="block text-sm font-black text-indigo-600 mb-2">제목</label>
                     <input type="text" id="coverSongUploadTitle" placeholder="예: 날 기도하게 하시려고"
-                        class="block w-full bg-indigo-50 border-2 border-indigo-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 transition-all text-amber-900 font-bold text-base">
+                        class="block w-full bg-indigo-50 border-2 border-indigo-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 transition-all text-blue-900 font-bold text-base">
                 </div>
                 <div>
                     <label class="block text-sm font-black text-indigo-600 mb-2">성가대에서 부른 날짜</label>
                     <input type="date" id="coverSongUploadDate"
-                        class="block w-full max-w-[200px] min-w-0 bg-indigo-50 border-2 border-indigo-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 transition-all text-amber-900 font-bold text-base cursor-pointer">
+                        class="block w-full max-w-[200px] min-w-0 bg-indigo-50 border-2 border-indigo-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 transition-all text-blue-900 font-bold text-base cursor-pointer">
                 </div>
                 <div>
                     <label class="block text-sm font-black text-indigo-600 mb-2">음원 파일 (mp3 / wav)</label>
                     <input type="file" id="coverSongUploadFile" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,.mp3,.wav"
                         onchange="onCoverSongUploadFileSelected()"
                         class="w-full text-sm file:mr-4 file:py-3 file:px-6 file:rounded-[1rem] file:border-0 file:font-black file:bg-indigo-50 file:text-indigo-600 cursor-pointer">
-                    <p id="coverSongUploadFileName" class="text-xs font-bold text-stone-400 mt-2">선택한 파일 없음</p>
+                    <p id="coverSongUploadFileName" class="text-xs font-bold text-slate-400 mt-2">선택한 파일 없음</p>
                 </div>
                 <div>
                     <label class="block text-sm font-black text-indigo-600 mb-2">앨범 이미지 (선택, jpg / png)</label>
@@ -997,22 +997,22 @@
                         class="w-full text-sm file:mr-4 file:py-3 file:px-6 file:rounded-[1rem] file:border-0 file:font-black file:bg-indigo-50 file:text-indigo-600 cursor-pointer">
                     <div class="flex items-center gap-3 mt-2">
                         <img id="coverSongUploadImagePreview" class="hidden w-14 h-14 rounded-xl object-cover border-2 border-indigo-100" alt="">
-                        <p id="coverSongUploadImageName" class="text-xs font-bold text-stone-400">선택 안 함 — 추가하지 않으면 기본 화면으로 재생됩니다.</p>
+                        <p id="coverSongUploadImageName" class="text-xs font-bold text-slate-400">선택 안 함 — 추가하지 않으면 기본 화면으로 재생됩니다.</p>
                     </div>
                 </div>
             </div>
-            <div class="p-4 bg-white border-t border-stone-200 shrink-0">
+            <div class="p-4 bg-white border-t border-slate-200 shrink-0">
                 <button id="coverSongUploadBtn" onclick="uploadCoverSong()"
-                    class="w-full py-3 rounded-2xl bg-amber-600 text-white font-black shadow-md hover:bg-amber-700 transition-all">
+                    class="w-full py-3 rounded-2xl bg-blue-600 text-white font-black shadow-md hover:bg-blue-700 transition-all">
                     업로드 및 추가
                 </button>
             </div>
         </div>
 
         <div id="coverSongDetailModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
-                class="bg-amber-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-amber-700">
+                class="bg-blue-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-blue-700">
                 <h3 id="coverSongDetailTitle" class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">
                     곡 상세보기</h3>
                 <button onclick="closeCoverSongDetail()"
@@ -1071,14 +1071,14 @@
                 </div>
                 <div class="text-center mt-8">
                     <button onclick="openChoirVideoUploadModal()"
-                        class="text-[11px] text-stone-300 hover:text-teal-500 font-bold underline decoration-dotted transition-colors">영상
+                        class="text-[11px] text-slate-300 hover:text-teal-500 font-bold underline decoration-dotted transition-colors">영상
                         등록</button>
                 </div>
             </div>
         </div>
 
         <div id="choirVideoUploadModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
                 class="bg-teal-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-teal-700">
                 <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">성가대 영상 등록</h3>
@@ -1091,19 +1091,19 @@
                 <div>
                     <label class="block text-sm font-black text-teal-600 mb-2">날짜</label>
                     <input type="date" id="choirVideoUploadDate" onchange="onChoirVideoUploadDateChanged()"
-                        class="block w-full max-w-[200px] min-w-0 bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-amber-900 font-bold text-base cursor-pointer">
+                        class="block w-full max-w-[200px] min-w-0 bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-blue-900 font-bold text-base cursor-pointer">
                 </div>
                 <div>
                     <label class="block text-sm font-black text-teal-600 mb-2">곡 제목</label>
                     <input type="text" id="choirVideoUploadTitle" placeholder="예: 내 너를 붙들리라"
-                        class="block w-full bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-amber-900 font-bold text-base">
+                        class="block w-full bg-teal-50 border-2 border-teal-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-teal-400 transition-all text-blue-900 font-bold text-base">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-sm font-black text-teal-600">영상 파일</label>
                         <span id="choirVideoSlotCount" class="text-xs font-bold text-teal-400"></span>
                     </div>
-                    <p class="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mb-3">
+                    <p class="text-xs font-bold text-blue-600 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 mb-3">
                         <i class="fas fa-circle-info mr-1"></i>영상 1개당 최대 50MB까지 업로드할 수 있습니다. 용량이 넘으면
                         녹화할 때 화질을 SD/720p 정도로 낮춰서 찍어주세요.
                     </p>
@@ -1116,7 +1116,7 @@
                     </div>
                 </div>
             </div>
-            <div class="p-4 bg-white border-t border-stone-200 shrink-0">
+            <div class="p-4 bg-white border-t border-slate-200 shrink-0">
                 <button id="choirVideoUploadBtn" onclick="saveChoirVideoEntry()"
                     class="w-full py-3 rounded-2xl bg-teal-600 text-white font-black shadow-md hover:bg-teal-700 transition-all">
                     저장
@@ -1140,7 +1140,7 @@
 
         <div id="statsView" class="hidden flex flex-col min-h-screen bg-transparent pb-10">
             <div
-                class="bg-gradient-to-r from-stone-600 to-stone-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-stone-500">
+                class="bg-gradient-to-r from-slate-600 to-slate-800 text-white mx-3 md:mx-6 mt-3 mb-3 rounded-[1.5rem] p-3 flex items-center justify-between shadow-md sticky top-3 z-20 border border-slate-500">
                 <button onclick="closeStats()"
                     class="w-10 h-10 rounded-full bg-white/20 text-white hover:bg-white/40 hover:scale-110 transition-all flex items-center justify-center font-bold">
                     <i class="fas fa-arrow-left"></i>
@@ -1152,9 +1152,9 @@
         </div>
 
         <div id="pdfModal"
-            class="hidden fixed inset-0 z-50 bg-amber-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
             <div
-                class="bg-amber-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-amber-700">
+                class="bg-blue-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-blue-700">
                 <h3 id="pdfModalTitle" class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">악보 크게보기
                 </h3>
                 <button onclick="closePdfModal()"
@@ -1359,13 +1359,13 @@
         window.openVersionHistory = () => {
             const content = document.getElementById('versionHistoryContent');
             content.innerHTML = VERSION_HISTORY.map(v => `
-                <div class="border-b border-stone-100 pb-4 last:border-0 last:pb-0">
+                <div class="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
                     <div class="flex items-center gap-2 mb-1.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 text-xs font-black shrink-0">v${escapeHtml(v.version)}</span>
-                        ${v.date ? `<span class="text-[11px] text-stone-400 font-bold shrink-0">${escapeHtml(v.date)}</span>` : ''}
-                        <h4 class="font-black text-amber-900 text-sm">${escapeHtml(v.title)}</h4>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-black shrink-0">v${escapeHtml(v.version)}</span>
+                        ${v.date ? `<span class="text-[11px] text-slate-400 font-bold shrink-0">${escapeHtml(v.date)}</span>` : ''}
+                        <h4 class="font-black text-blue-900 text-sm">${escapeHtml(v.title)}</h4>
                     </div>
-                    <p class="text-xs text-stone-500 font-medium leading-relaxed">${escapeHtml(v.detail)}</p>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">${escapeHtml(v.detail)}</p>
                 </div>
             `).join('');
             document.getElementById('versionHistoryModal').classList.remove('hidden');
@@ -1429,14 +1429,14 @@
 
         function renderCoverSongsLoading() {
             document.getElementById('coverSongsList').innerHTML =
-                '<p class="text-center text-amber-500 font-bold py-10"><i class="fas fa-spinner fa-spin mr-2"></i>커버송 목록을 불러오는 중...</p>';
+                '<p class="text-center text-blue-500 font-bold py-10"><i class="fas fa-spinner fa-spin mr-2"></i>커버송 목록을 불러오는 중...</p>';
         }
         function renderCoverSongsRetryPrompt() {
             document.getElementById('coverSongsList').innerHTML = `
                 <div class="text-center bg-white/80 border-2 border-indigo-100 rounded-[1.5rem] p-6">
                     <p class="text-sm text-indigo-500 font-bold mb-4 leading-relaxed">네트워크 지연으로 목록 불러오기가 지연되고 있습니다.<br>다시 불러오기를 시도할까요?</p>
                     <div class="flex gap-2">
-                        <button onclick="cancelCoverSongsLoad()" class="flex-1 py-2.5 rounded-xl bg-stone-100 text-stone-600 font-black">취소</button>
+                        <button onclick="cancelCoverSongsLoad()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-black">취소</button>
                         <button onclick="continueCoverSongsLoad()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-black">계속 기다리기</button>
                     </div>
                 </div>`;
@@ -1450,7 +1450,7 @@
             clearTimeout(coverSongsSlowTimer);
             coverSongsLoadToken++; // 재시도 루프 종료
             document.getElementById('coverSongsList').innerHTML =
-                '<p class="text-center text-stone-400 font-bold py-10">목록을 불러오지 못했습니다. 뒤로 갔다가 다시 들어와 주세요.</p>';
+                '<p class="text-center text-slate-400 font-bold py-10">목록을 불러오지 못했습니다. 뒤로 갔다가 다시 들어와 주세요.</p>';
         };
 
         // coverSongsConfig/main 문서에서 현재 등록된 커버송의 id 순서 배열을 읽어온다.
@@ -1530,7 +1530,7 @@
         function renderCoverSongsList(songs) {
             const list = document.getElementById('coverSongsList');
             if (songs.length === 0) {
-                list.innerHTML = '<p class="text-center text-stone-400 font-bold py-10">등록된 커버송이 아직 없습니다.</p>';
+                list.innerHTML = '<p class="text-center text-slate-400 font-bold py-10">등록된 커버송이 아직 없습니다.</p>';
                 return;
             }
             list.className = 'space-y-3';
@@ -1544,7 +1544,7 @@
                         class="group w-full flex items-center gap-4 p-3 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_10px_20px_-10px_rgba(79,70,229,0.15)] hover:shadow-[0_15px_30px_-10px_rgba(79,70,229,0.35)] border-2 border-white hover:border-indigo-200 transition-all text-left">
                         ${thumb}
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-amber-900 text-base truncate">${escapeHtml(song.title || '')}</h3>
+                            <h3 class="font-black text-blue-900 text-base truncate">${escapeHtml(song.title || '')}</h3>
                             <p class="text-xs text-indigo-500 font-bold mt-1 truncate"><i class="fas fa-calendar-days mr-1"></i>${dateStr} 성가대 찬양</p>
                         </div>
                         <div class="w-9 h-9 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
@@ -1561,7 +1561,7 @@
             const playable = coverSongsCache.filter(s => s.mp3Url);
             const listEl = document.getElementById('coverSongsPlaylistPickerList');
             if (playable.length === 0) {
-                listEl.innerHTML = '<p class="text-center text-stone-400 font-bold py-10">재생 가능한 음원이 없습니다.</p>';
+                listEl.innerHTML = '<p class="text-center text-slate-400 font-bold py-10">재생 가능한 음원이 없습니다.</p>';
             } else {
                 listEl.innerHTML = playable.map(song => {
                     const thumb = song.thumbnailUrl
@@ -1879,20 +1879,20 @@
         function renderCoverSongsAdminList() {
             const list = document.getElementById('coverSongsAdminList');
             if (coverSongsCache.length === 0) {
-                list.innerHTML = '<p class="text-center text-stone-400 font-bold py-6 text-sm">등록된 커버송이 없습니다. 위의 "곡 추가" 버튼으로 추가해주세요.</p>';
+                list.innerHTML = '<p class="text-center text-slate-400 font-bold py-6 text-sm">등록된 커버송이 없습니다. 위의 "곡 추가" 버튼으로 추가해주세요.</p>';
                 return;
             }
             list.innerHTML = coverSongsCache.map((song, i) => `
                 <div class="flex items-center gap-2 bg-white/80 rounded-xl p-3 border-2 border-white shadow-sm">
                     <div class="flex-1 min-w-0">
-                        <p class="font-black text-amber-900 text-sm truncate">${escapeHtml(song.title || '')}</p>
+                        <p class="font-black text-blue-900 text-sm truncate">${escapeHtml(song.title || '')}</p>
                     </div>
                     <button onclick="moveCoverSongAdmin(${i}, -1)" ${i === 0 ? 'disabled' : ''}
-                        class="w-8 h-8 rounded-lg bg-stone-100 text-stone-600 disabled:opacity-30 flex items-center justify-center shrink-0">
+                        class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 disabled:opacity-30 flex items-center justify-center shrink-0">
                         <i class="fas fa-chevron-up text-xs"></i>
                     </button>
                     <button onclick="moveCoverSongAdmin(${i}, 1)" ${i === coverSongsCache.length - 1 ? 'disabled' : ''}
-                        class="w-8 h-8 rounded-lg bg-stone-100 text-stone-600 disabled:opacity-30 flex items-center justify-center shrink-0">
+                        class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 disabled:opacity-30 flex items-center justify-center shrink-0">
                         <i class="fas fa-chevron-down text-xs"></i>
                     </button>
                     <button onclick="deleteCoverSongAdmin('${song.id}')"
@@ -1947,9 +1947,9 @@
                 coverSongsPickerSongs = [];
                 coverSongsPickerLastDoc = null;
                 coverSongsPickerExhausted = false;
-                list.innerHTML = '<p class="text-center text-amber-500 font-bold py-10"><i class="fas fa-spinner fa-spin mr-2"></i>목록을 불러오는 중...</p>';
+                list.innerHTML = '<p class="text-center text-blue-500 font-bold py-10"><i class="fas fa-spinner fa-spin mr-2"></i>목록을 불러오는 중...</p>';
             } else {
-                list.insertAdjacentHTML('beforeend', '<p id="coverSongsPickerMoreSpinner" class="text-center text-amber-500 font-bold py-4"><i class="fas fa-spinner fa-spin mr-2"></i>더 불러오는 중...</p>');
+                list.insertAdjacentHTML('beforeend', '<p id="coverSongsPickerMoreSpinner" class="text-center text-blue-500 font-bold py-4"><i class="fas fa-spinner fa-spin mr-2"></i>더 불러오는 중...</p>');
             }
 
             const existingIds = new Set(coverSongsCache.map(s => s.id));
@@ -2000,19 +2000,19 @@
         function renderCoverSongsPickerList() {
             const list = document.getElementById('coverSongsPickerList');
             if (coverSongsPickerSongs.length === 0) {
-                list.innerHTML = '<p class="text-center text-stone-400 font-bold py-10 text-sm">추가할 수 있는 곡이 없습니다.<br>(cnation-ccm-list의 곡이 모두 이미 추가되었거나, 등록된 곡이 없습니다)</p>';
+                list.innerHTML = '<p class="text-center text-slate-400 font-bold py-10 text-sm">추가할 수 있는 곡이 없습니다.<br>(cnation-ccm-list의 곡이 모두 이미 추가되었거나, 등록된 곡이 없습니다)</p>';
                 return;
             }
             const moreBtnHtml = coverSongsPickerExhausted ? '' : `
                 <button onclick="loadCoverSongsPickerPage(false)"
-                    class="w-full py-2.5 rounded-xl bg-stone-100 text-stone-600 font-black text-sm">더 불러오기</button>`;
+                    class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-600 font-black text-sm">더 불러오기</button>`;
             list.innerHTML = coverSongsPickerSongs.map(song => `
-                <label class="flex items-center gap-3 bg-stone-50 rounded-xl p-3 border-2 border-stone-100 cursor-pointer">
+                <label class="flex items-center gap-3 bg-slate-50 rounded-xl p-3 border-2 border-slate-100 cursor-pointer">
                     <input type="checkbox" value="${song.id}" onchange="toggleCoverSongPick('${song.id}', this.checked)"
                         class="w-5 h-5 rounded accent-indigo-600 shrink-0">
                     <div class="flex-1 min-w-0">
-                        <p class="font-black text-amber-900 text-sm truncate">${escapeHtml(song.title || '')}</p>
-                        <p class="text-[11px] text-stone-400 font-bold truncate">${escapeHtml(song.creationDate || '날짜 미상')}</p>
+                        <p class="font-black text-blue-900 text-sm truncate">${escapeHtml(song.title || '')}</p>
+                        <p class="text-[11px] text-slate-400 font-bold truncate">${escapeHtml(song.creationDate || '날짜 미상')}</p>
                     </div>
                 </label>`).join('') + moreBtnHtml;
         }
@@ -2165,7 +2165,7 @@
             const list = document.getElementById('choirVideosList');
             const visible = choirVideosAll.slice(0, choirVideosVisibleCount);
             if (visible.length === 0) {
-                list.innerHTML = '<p class="text-center text-stone-400 font-bold py-10">등록된 영상이 아직 없습니다.</p>';
+                list.innerHTML = '<p class="text-center text-slate-400 font-bold py-10">등록된 영상이 아직 없습니다.</p>';
             } else {
                 list.innerHTML = visible.map(entry => {
                     const firstVideo = entry.videos && entry.videos[0];
@@ -2179,7 +2179,7 @@
                             ${thumb}
                             <div class="flex-1 min-w-0">
                                 <p class="text-xs text-teal-500 font-bold truncate"><i class="fas fa-calendar-days mr-1"></i>${dateStr}</p>
-                                <h3 class="font-black text-amber-900 text-base truncate">${escapeHtml(entry.title || '')}</h3>
+                                <h3 class="font-black text-blue-900 text-base truncate">${escapeHtml(entry.title || '')}</h3>
                             </div>
                             <div class="w-9 h-9 rounded-full bg-teal-50 text-teal-500 flex items-center justify-center shrink-0 group-hover:bg-teal-600 group-hover:text-white transition-all">
                                 <i class="fas fa-play text-xs ml-0.5"></i>
@@ -2306,8 +2306,8 @@
                     : '';
                 if (slot.markDeleted) {
                     return `
-                        <div class="flex items-center gap-3 p-3 bg-stone-50 rounded-xl border-2 border-stone-200">
-                            <span class="flex-1 text-sm font-bold text-stone-400">${idx + 1}번 영상 — 저장 시 삭제됨</span>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
+                            <span class="flex-1 text-sm font-bold text-slate-400">${idx + 1}번 영상 — 저장 시 삭제됨</span>
                             <button type="button" onclick="undoDeleteChoirVideoSlot(${idx})" class="text-xs font-black text-teal-600 underline">취소</button>
                         </div>`;
                 }
@@ -2328,7 +2328,7 @@
                         <div class="flex-1 min-w-0">
                             <input type="file" accept="video/mp4,video/quicktime,video/*" onchange="onChoirVideoSlotFileSelected(${idx}, this)"
                                 class="w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-[0.75rem] file:border-0 file:font-black file:bg-white file:text-teal-600 cursor-pointer">
-                            <p class="text-xs font-bold text-stone-400 mt-1 truncate">${escapeHtml(fileLabel)} · 최대 50MB</p>
+                            <p class="text-xs font-bold text-slate-400 mt-1 truncate">${escapeHtml(fileLabel)} · 최대 50MB</p>
                         </div>
                         ${removeBtn}
                     </div>`;
@@ -2493,11 +2493,11 @@
                 <div class="grid ${showBackToMenu ? 'grid-cols-2' : 'grid-cols-1'} gap-2 mb-4">
                     ${showBackToMenu ? `
                     <button onclick="renderStatsMenu()"
-                        class="py-3 px-3 rounded-xl bg-white text-stone-700 border-2 border-stone-300 font-black shadow-sm hover:bg-stone-50 transition-all flex items-center justify-center gap-2">
+                        class="py-3 px-3 rounded-xl bg-white text-slate-700 border-2 border-slate-300 font-black shadow-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-arrow-left"></i> 통계 메뉴로
                     </button>` : ''}
                     <button onclick="goHome()"
-                        class="py-3 px-3 rounded-xl bg-stone-700 text-white border-2 border-stone-800 font-black shadow-sm hover:bg-stone-800 transition-all flex items-center justify-center gap-2">
+                        class="py-3 px-3 rounded-xl bg-slate-700 text-white border-2 border-slate-800 font-black shadow-sm hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-home"></i> 홈화면으로
                     </button>
                 </div>`;
@@ -2506,29 +2506,29 @@
         window.renderStatsMenu = function () {
             document.getElementById('statsContainer').innerHTML = `
                 ${renderStatsNav(false)}
-                <p class="text-center text-sm font-bold text-stone-500 bg-stone-100 border-2 border-stone-200 rounded-2xl px-4 py-3 shadow-sm mt-2 mb-4">
+                <p class="text-center text-sm font-bold text-slate-500 bg-slate-100 border-2 border-slate-200 rounded-2xl px-4 py-3 shadow-sm mt-2 mb-4">
                     <i class="fas fa-circle-info mr-1"></i> 집계 시작일: ${STATS_START_LABEL} (그 이전 데이터는 없습니다)
                 </p>
                 <div class="space-y-4">
                     <button onclick="showStatsPanel('visits')"
-                        class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(87,83,78,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(87,83,78,0.3)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-stone-200">
-                        <span class="flex items-center gap-3 text-stone-700 font-black text-base md:text-lg">
-                            <div class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-stone-100 text-stone-600 flex items-center justify-center shadow-inner">
+                        class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(71,85,105,0.3)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-slate-200">
+                        <span class="flex items-center gap-3 text-slate-700 font-black text-base md:text-lg">
+                            <div class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-slate-100 text-slate-600 flex items-center justify-center shadow-inner">
                                 <i class="fas fa-right-to-bracket text-xl"></i>
                             </div>
                             접속 기록
                         </span>
-                        <i class="fas fa-chevron-right text-stone-300 group-hover:text-stone-500 transition-colors"></i>
+                        <i class="fas fa-chevron-right text-slate-300 group-hover:text-slate-500 transition-colors"></i>
                     </button>
                     <button onclick="showStatsPanel('clicks')"
-                        class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(87,83,78,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(87,83,78,0.3)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-stone-200">
-                        <span class="flex items-center gap-3 text-stone-700 font-black text-base md:text-lg">
-                            <div class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-stone-100 text-stone-600 flex items-center justify-center shadow-inner">
+                        class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(71,85,105,0.3)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-slate-200">
+                        <span class="flex items-center gap-3 text-slate-700 font-black text-base md:text-lg">
+                            <div class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-slate-100 text-slate-600 flex items-center justify-center shadow-inner">
                                 <i class="fas fa-users text-xl"></i>
                             </div>
                             파트별 연습 현황
                         </span>
-                        <i class="fas fa-chevron-right text-stone-300 group-hover:text-stone-500 transition-colors"></i>
+                        <i class="fas fa-chevron-right text-slate-300 group-hover:text-slate-500 transition-colors"></i>
                     </button>
                 </div>`;
         }
@@ -2544,8 +2544,8 @@
             window.statsDefaults = { day: todayStr, week: weekStr, month: monthStr, year: yearStr };
             document.getElementById('statsContainer').innerHTML = `
                 ${renderStatsNav(true)}
-                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(87,83,78,0.15)] border-2 border-white p-4 md:p-5">
-                    <h3 class="font-black text-stone-800 text-lg mb-3">${title}</h3>
+                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] border-2 border-white p-4 md:p-5">
+                    <h3 class="font-black text-slate-800 text-lg mb-3">${title}</h3>
                     <div class="grid grid-cols-4 gap-2 mb-3" id="statsPeriodTabs">
                         <button data-period="day" onclick="setStatsPeriod('day')" class="stats-period-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all">일</button>
                         <button data-period="week" onclick="setStatsPeriod('week')" class="stats-period-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all">주</button>
@@ -2554,7 +2554,7 @@
                     </div>
                     <div id="statsPeriodInputArea" class="mb-3"></div>
                     <button onclick="runStatsQuery('${kind}')"
-                        class="w-full py-3 bg-stone-600 hover:bg-stone-700 text-white font-black rounded-xl shadow-sm hover:-transtone-y-1 transition-all">
+                        class="w-full py-3 bg-slate-600 hover:bg-slate-700 text-white font-black rounded-xl shadow-sm hover:-transtone-y-1 transition-all">
                         <i class="fas fa-magnifying-glass mr-1"></i> 조회
                     </button>
                 </div>
@@ -2567,11 +2567,11 @@
             document.querySelectorAll('.stats-period-btn').forEach(btn => {
                 const active = btn.dataset.period === period;
                 btn.className = 'stats-period-btn py-2.5 rounded-xl text-sm font-black border-2 transition-all ' +
-                    (active ? 'bg-stone-600 text-white border-stone-700' : 'bg-white text-stone-500 border-stone-200 hover:bg-stone-50');
+                    (active ? 'bg-slate-600 text-white border-slate-700' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50');
             });
             const area = document.getElementById('statsPeriodInputArea');
             const d = window.statsDefaults;
-            const inputClass = 'w-full bg-white border-2 border-stone-200 rounded-xl px-4 py-3 font-bold text-stone-700 focus:border-stone-400 outline-none shadow-inner';
+            const inputClass = 'w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 font-bold text-slate-700 focus:border-slate-400 outline-none shadow-inner';
             if (period === 'day') area.innerHTML = `<input type="date" id="statsPeriodValue" value="${d.day}" class="${inputClass}">`;
             else if (period === 'week') area.innerHTML = `<input type="week" id="statsPeriodValue" value="${d.week}" class="${inputClass}">`;
             else if (period === 'month') area.innerHTML = `<input type="month" id="statsPeriodValue" value="${d.month}" class="${inputClass}">`;
@@ -2630,7 +2630,7 @@
             if (!value) { alert('조회할 기간을 선택해주세요.'); return; }
             const { start, end, label } = getStatsDateRange(period, value);
             const resultArea = document.getElementById('statsResultArea');
-            resultArea.innerHTML = '<div class="flex justify-center py-10"><i class="fas fa-spinner fa-spin text-3xl text-stone-400"></i></div>';
+            resultArea.innerHTML = '<div class="flex justify-center py-10"><i class="fas fa-spinner fa-spin text-3xl text-slate-400"></i></div>';
             try {
                 if (kind === 'visits') {
                     const q = query(collection(db, VISITS_COL), where('timestamp', '>=', Timestamp.fromDate(start)), where('timestamp', '<', Timestamp.fromDate(end)));
@@ -2662,20 +2662,20 @@
             }).sort((a, b) => b.count - a.count);
             const uniqueIp = new Set(rows.map(r => r.ip)).size;
             const rowsHtml = rows.length === 0
-                ? '<p class="text-center text-stone-400 font-bold py-8">해당 기간 접속 기록이 없습니다.</p>'
+                ? '<p class="text-center text-slate-400 font-bold py-8">해당 기간 접속 기록이 없습니다.</p>'
                 : rows.map(r => `
-                    <div class="flex items-center justify-between py-3 border-b border-stone-100 last:border-0">
+                    <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
                         <div class="min-w-0">
-                            <p class="font-black text-stone-800 text-sm truncate">${escapeHtml(r.ip)}</p>
-                            <p class="text-xs text-stone-400 font-bold mt-0.5">${escapeHtml(r.device)} · ${escapeHtml(r.browser)}</p>
+                            <p class="font-black text-slate-800 text-sm truncate">${escapeHtml(r.ip)}</p>
+                            <p class="text-xs text-slate-400 font-bold mt-0.5">${escapeHtml(r.device)} · ${escapeHtml(r.browser)}</p>
                         </div>
-                        <span class="shrink-0 ml-3 px-3 py-1.5 bg-stone-100 text-stone-700 rounded-lg font-black text-sm">${r.count}회</span>
+                        <span class="shrink-0 ml-3 px-3 py-1.5 bg-slate-100 text-slate-700 rounded-lg font-black text-sm">${r.count}회</span>
                     </div>`).join('');
             document.getElementById('statsResultArea').innerHTML = `
-                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(87,83,78,0.15)] border-2 border-white p-4 md:p-5">
+                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] border-2 border-white p-4 md:p-5">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-                        <h4 class="font-black text-stone-700">${escapeHtml(label)}</h4>
-                        <span class="text-xs font-bold text-stone-400">총 접속 ${total}회 · IP ${uniqueIp}개</span>
+                        <h4 class="font-black text-slate-700">${escapeHtml(label)}</h4>
+                        <span class="text-xs font-bold text-slate-400">총 접속 ${total}회 · IP ${uniqueIp}개</span>
                     </div>
                     ${rowsHtml}
                 </div>`;
@@ -2700,20 +2700,20 @@
             const extra = Object.keys(Object.assign({}, clickCounts, listenCounts)).filter(k => !order.includes(k));
             const keys = [...order, ...extra].filter(k => clickCounts[k] !== undefined || listenCounts[k] !== undefined);
             const rowsHtml = keys.map(k => `
-                <div class="flex items-center justify-between py-3 border-b border-stone-100 last:border-0">
-                    <span class="font-black text-stone-800">${escapeHtml(k)}</span>
+                <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
+                    <span class="font-black text-slate-800">${escapeHtml(k)}</span>
                     <div class="text-right leading-tight">
-                        <p class="text-xs text-stone-400 font-bold">버튼 클릭 <span class="text-stone-700 font-black">${clickCounts[k] || 0}회</span></p>
-                        <p class="text-xs text-stone-400 font-bold mt-0.5">곡 청취 <span class="text-stone-700 font-black">${listenCounts[k] || 0}회</span></p>
+                        <p class="text-xs text-slate-400 font-bold">버튼 클릭 <span class="text-slate-700 font-black">${clickCounts[k] || 0}회</span></p>
+                        <p class="text-xs text-slate-400 font-bold mt-0.5">곡 청취 <span class="text-slate-700 font-black">${listenCounts[k] || 0}회</span></p>
                     </div>
                 </div>`).join('');
             document.getElementById('statsResultArea').innerHTML = `
-                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(87,83,78,0.15)] border-2 border-white p-4 md:p-5">
+                <div class="bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] border-2 border-white p-4 md:p-5">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-                        <h4 class="font-black text-stone-700">${escapeHtml(label)}</h4>
-                        <span class="text-xs font-bold text-stone-400">버튼 클릭 ${totalClicks}회 · 곡 청취 ${totalListens}회</span>
+                        <h4 class="font-black text-slate-700">${escapeHtml(label)}</h4>
+                        <span class="text-xs font-bold text-slate-400">버튼 클릭 ${totalClicks}회 · 곡 청취 ${totalListens}회</span>
                     </div>
-                    ${keys.length === 0 ? '<p class="text-center text-stone-400 font-bold py-8">해당 기간 연습 기록이 없습니다.</p>' : rowsHtml}
+                    ${keys.length === 0 ? '<p class="text-center text-slate-400 font-bold py-8">해당 기간 연습 기록이 없습니다.</p>' : rowsHtml}
                 </div>`;
         }
 
@@ -2727,11 +2727,11 @@
             return `
                 <div class="mt-8 mb-4 grid grid-cols-2 gap-3 max-w-2xl mx-auto">
                     <button onclick="scrollPracticeTop()"
-                        class="py-3 px-3 rounded-xl bg-white text-amber-700 border-2 border-amber-100 font-black shadow-sm hover:bg-amber-50 transition-all flex items-center justify-center gap-2">
+                        class="py-3 px-3 rounded-xl bg-white text-blue-700 border-2 border-blue-100 font-black shadow-sm hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-arrow-up"></i> 위로 가기
                     </button>
                     <button onclick="goHome()"
-                        class="py-3 px-3 rounded-xl bg-amber-700 text-white border-2 border-amber-800 font-black shadow-sm hover:bg-amber-800 transition-all flex items-center justify-center gap-2">
+                        class="py-3 px-3 rounded-xl bg-blue-700 text-white border-2 border-blue-800 font-black shadow-sm hover:bg-blue-800 transition-all flex items-center justify-center gap-2">
                         <i class="fas fa-home"></i> 메인메뉴로 가기
                     </button>
                 </div>`;
@@ -2788,15 +2788,15 @@
         // 곡 입력 칸(N번곡) 하나의 HTML. i는 1부터 시작하는 곡 번호.
         function renderSongSetupBlock(i) {
             return `
-                <div class="song-setup-block bg-white rounded-[1.5rem] border-2 border-orange-100 p-4 md:p-5 space-y-4 shadow-sm" data-song-index="${i}">
-                    <h4 class="font-black text-amber-800 text-lg flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm shrink-0">${i}</span>
+                <div class="song-setup-block bg-white rounded-[1.5rem] border-2 border-sky-100 p-4 md:p-5 space-y-4 shadow-sm" data-song-index="${i}">
+                    <h4 class="font-black text-blue-800 text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-blue-500 text-white flex items-center justify-center text-sm shrink-0">${i}</span>
                         ${i}번곡
                     </h4>
                     <div>
-                        <label class="block text-sm font-black text-amber-600 mb-2 ml-2">찬양 제목</label>
+                        <label class="block text-sm font-black text-blue-600 mb-2 ml-2">찬양 제목</label>
                         <input type="text" id="setupTitle_${i}" placeholder="예: 나를 부르신 이유"
-                            class="block w-full min-w-0 bg-orange-50 border-2 border-orange-100 rounded-xl px-4 py-3 shadow-inner focus:bg-white focus:border-amber-400 outline-none transition-all text-amber-900 font-bold text-base">
+                            class="block w-full min-w-0 bg-sky-50 border-2 border-sky-100 rounded-xl px-4 py-3 shadow-inner focus:bg-white focus:border-blue-400 outline-none transition-all text-blue-900 font-bold text-base">
                     </div>
                     <div class="space-y-4">
                         <div class="bg-red-50/70 backdrop-blur-sm p-4 rounded-[1.5rem] border-2 border-red-100 shadow-sm relative overflow-hidden">
@@ -2813,17 +2813,17 @@
                                 <i class="fas fa-trash mr-2"></i>PDF 악보 삭제
                             </button>
                         </div>
-                        <div class="bg-orange-50/70 backdrop-blur-sm p-4 rounded-[1.5rem] border-2 border-orange-100 shadow-sm relative">
-                            <div class="flex items-center justify-between mb-3 border-b-2 border-orange-100 pb-3">
-                                <label class="block text-base font-black text-orange-700 flex items-center">
-                                    <div class="bg-orange-100 w-10 h-10 rounded-xl flex items-center justify-center mr-3"><i class="fas fa-images text-orange-500 text-lg"></i></div>
+                        <div class="bg-sky-50/70 backdrop-blur-sm p-4 rounded-[1.5rem] border-2 border-sky-100 shadow-sm relative">
+                            <div class="flex items-center justify-between mb-3 border-b-2 border-sky-100 pb-3">
+                                <label class="block text-base font-black text-sky-700 flex items-center">
+                                    <div class="bg-sky-100 w-10 h-10 rounded-xl flex items-center justify-center mr-3"><i class="fas fa-images text-sky-500 text-lg"></i></div>
                                     악보 첨부 (이미지)
                                 </label>
-                                <span class="bg-white px-4 py-2 rounded-full text-xs text-orange-600 font-black shadow-sm border border-orange-50">JPG / PNG · 최대 20장</span>
+                                <span class="bg-white px-4 py-2 rounded-full text-xs text-sky-600 font-black shadow-sm border border-sky-50">JPG / PNG · 최대 20장</span>
                             </div>
-                            <p class="text-[13px] text-orange-500 font-bold mb-3 ml-2">악보 순서대로 한 장씩 추가해 주세요.</p>
-                            <div id="existingImagesArea_${i}" class="hidden mb-4 bg-white/80 p-4 rounded-[1.25rem] border border-orange-50 shadow-sm">
-                                <p class="text-xs font-black text-orange-400 mb-4 ml-1">현재 등록된 이미지 악보</p>
+                            <p class="text-[13px] text-sky-500 font-bold mb-3 ml-2">악보 순서대로 한 장씩 추가해 주세요.</p>
+                            <div id="existingImagesArea_${i}" class="hidden mb-4 bg-white/80 p-4 rounded-[1.25rem] border border-sky-50 shadow-sm">
+                                <p class="text-xs font-black text-sky-400 mb-4 ml-1">현재 등록된 이미지 악보</p>
                                 <div id="existingImagesList_${i}" class="flex flex-wrap gap-4"></div>
                                 <button onclick="deleteAllExistingImages(${i})"
                                     class="mt-5 px-6 py-3 bg-red-50 text-red-500 text-sm font-black rounded-xl border-2 border-red-100 hover:bg-red-100 transition-all hover:-transtone-y-1 shadow-sm">
@@ -2831,39 +2831,39 @@
                                 </button>
                             </div>
                             <div id="imageSlotArea_${i}" class="flex flex-wrap gap-3 items-center min-h-[72px]"></div>
-                            <div class="mt-4 flex flex-wrap gap-3 pt-3 border-t-2 border-orange-100">
+                            <div class="mt-4 flex flex-wrap gap-3 pt-3 border-t-2 border-sky-100">
                                 <button onclick="addImageSlot(${i})"
-                                    class="px-6 py-3 bg-gradient-to-r from-orange-400 to-amber-500 text-white text-sm font-black rounded-xl shadow-[0_8px_15px_rgba(249,115,22,0.3)] hover:from-orange-500 hover:to-amber-600 transition-all hover:-transtone-y-1 flex items-center">
+                                    class="px-6 py-3 bg-gradient-to-r from-sky-400 to-blue-500 text-white text-sm font-black rounded-xl shadow-[0_8px_15px_rgba(2,132,199,0.3)] hover:from-sky-500 hover:to-blue-600 transition-all hover:-transtone-y-1 flex items-center">
                                     <i class="fas fa-plus mr-2"></i>슬롯 추가
                                 </button>
                                 <button onclick="clearAllImageSlots(${i})"
-                                    class="px-6 py-3 bg-white text-orange-600 text-sm font-black rounded-xl border-2 border-orange-100 hover:bg-orange-50 transition-all hover:-transtone-y-1 flex items-center shadow-sm">
+                                    class="px-6 py-3 bg-white text-sky-600 text-sm font-black rounded-xl border-2 border-sky-100 hover:bg-sky-50 transition-all hover:-transtone-y-1 flex items-center shadow-sm">
                                     <i class="fas fa-times mr-2"></i>새 이미지 취소
                                 </button>
                             </div>
-                            <p id="imageSlotCount_${i}" class="text-xs text-orange-600 font-black mt-3 ml-2 bg-white inline-block px-4 py-2 rounded-xl shadow-sm border border-orange-50">추가된 슬롯: 0개</p>
+                            <p id="imageSlotCount_${i}" class="text-xs text-sky-600 font-black mt-3 ml-2 bg-white inline-block px-4 py-2 rounded-xl shadow-sm border border-sky-50">추가된 슬롯: 0개</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                        <div class="flex items-center gap-4 bg-orange-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-amber-300 transition-all">
-                            <span class="w-16 text-sm font-black text-amber-700 text-center">합창</span>
-                            <input type="text" id="setupFull_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-orange-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-amber-400 outline-none font-bold text-stone-700">
+                        <div class="flex items-center gap-4 bg-sky-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-blue-300 transition-all">
+                            <span class="w-16 text-sm font-black text-blue-700 text-center">합창</span>
+                            <input type="text" id="setupFull_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-sky-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-blue-400 outline-none font-bold text-slate-700">
                         </div>
-                        <div class="flex items-center gap-4 bg-orange-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-pink-300 transition-all">
-                            <span class="w-16 text-sm font-black text-pink-500 text-center">소프</span>
-                            <input type="text" id="setupSop_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-pink-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-pink-400 outline-none font-bold text-stone-700">
+                        <div class="flex items-center gap-4 bg-sky-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-cyan-300 transition-all">
+                            <span class="w-16 text-sm font-black text-cyan-500 text-center">소프</span>
+                            <input type="text" id="setupSop_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-cyan-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-cyan-400 outline-none font-bold text-slate-700">
                         </div>
-                        <div class="flex items-center gap-4 bg-orange-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-orange-400 transition-all">
-                            <span class="w-16 text-sm font-black text-orange-500 text-center">알토</span>
-                            <input type="text" id="setupAlto_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-orange-200 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-orange-400 outline-none font-bold text-stone-700">
+                        <div class="flex items-center gap-4 bg-sky-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-sky-400 transition-all">
+                            <span class="w-16 text-sm font-black text-sky-500 text-center">알토</span>
+                            <input type="text" id="setupAlto_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-sky-200 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-sky-400 outline-none font-bold text-slate-700">
                         </div>
-                        <div class="flex items-center gap-4 bg-orange-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-yellow-300 transition-all">
-                            <span class="w-16 text-sm font-black text-yellow-600 text-center">테너</span>
-                            <input type="text" id="setupTenor_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-yellow-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-yellow-400 outline-none font-bold text-stone-700">
+                        <div class="flex items-center gap-4 bg-sky-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-indigo-300 transition-all">
+                            <span class="w-16 text-sm font-black text-indigo-600 text-center">테너</span>
+                            <input type="text" id="setupTenor_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-indigo-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-indigo-400 outline-none font-bold text-slate-700">
                         </div>
-                        <div class="flex items-center gap-4 bg-orange-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-amber-300 transition-all">
-                            <span class="w-16 text-sm font-black text-amber-500 text-center">베이스</span>
-                            <input type="text" id="setupBass_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-amber-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-amber-400 outline-none font-bold text-stone-700">
+                        <div class="flex items-center gap-4 bg-sky-50/50 p-3 rounded-[1.5rem] border-2 border-transparent focus-within:border-blue-300 transition-all">
+                            <span class="w-16 text-sm font-black text-blue-500 text-center">베이스</span>
+                            <input type="text" id="setupBass_${i}" placeholder="유튜브 링크" class="min-w-0 flex-1 bg-white border border-blue-100 rounded-xl px-4 py-3 text-sm shadow-sm focus:border-blue-400 outline-none font-bold text-slate-700">
                         </div>
                     </div>
                 </div>`;
@@ -2909,9 +2909,9 @@
                 renderImageSlots(i);
                 const state = songStates[i];
                 if (state && state.pdfFile) {
-                    document.getElementById(`currentSheetMusicStatus_${i}`).innerHTML = `<span class="text-amber-800 font-black bg-amber-100 px-4 py-2 rounded-xl border border-amber-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>새 PDF 선택됨: ${state.pdfFile.name}</span>`;
+                    document.getElementById(`currentSheetMusicStatus_${i}`).innerHTML = `<span class="text-blue-800 font-black bg-blue-100 px-4 py-2 rounded-xl border border-blue-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>새 PDF 선택됨: ${state.pdfFile.name}</span>`;
                 } else if (state && state.currentSheetMusicUrl && !state.pendingDeletePdf) {
-                    document.getElementById(`currentSheetMusicStatus_${i}`).innerHTML = `<span class="text-amber-800 font-black bg-amber-100 px-4 py-2 rounded-xl border border-amber-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>PDF 등록됨</span>`;
+                    document.getElementById(`currentSheetMusicStatus_${i}`).innerHTML = `<span class="text-blue-800 font-black bg-blue-100 px-4 py-2 rounded-xl border border-blue-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>PDF 등록됨</span>`;
                     document.getElementById(`deletePdfBtn_${i}`).classList.remove('hidden');
                 }
                 if (state && state.currentSheetMusicImages.filter(u => u !== null).length > 0) {
@@ -2978,10 +2978,10 @@
                 if (slot.previewUrl) {
                     div.innerHTML = `
                         <div style="position:relative;display:inline-block;">
-                            <img src="${slot.previewUrl}" class="preview-thumb border-orange-300" alt="악보${idx + 1}">
+                            <img src="${slot.previewUrl}" class="preview-thumb border-sky-300" alt="악보${idx + 1}">
                             <span class="remove-img-btn" onclick="removeImageSlot(${i}, ${idx})"><i class="fas fa-times"></i></span>
                         </div>
-                        <span style="font-size:11px;color:#b45309;font-weight:900;background:#fef3c7;padding:4px 10px;border-radius:12px;border:1px solid #fde68a;">${idx + 1}번</span>
+                        <span style="font-size:11px;color:#0369a1;font-weight:900;background:#e0f2fe;padding:4px 10px;border-radius:12px;border:1px solid #bae6fd;">${idx + 1}번</span>
                     `;
                 } else {
                     div.innerHTML = `
@@ -2989,7 +2989,7 @@
                             <i class="fas fa-plus"></i>
                         </div>
                         <input type="file" id="imgInput_${i}_${idx}" accept="image/jpeg,image/png" class="hidden" onchange="onImageSlotFileSelected(${i}, ${idx}, this)">
-                        <span style="font-size:11px;color:#f59e0b;font-weight:900;background:#fffbeb;padding:4px 10px;border-radius:12px;border:1px solid #fef3c7;">${idx + 1}번</span>
+                        <span style="font-size:11px;color:#0ea5e9;font-weight:900;background:#f0f9ff;padding:4px 10px;border-radius:12px;border:1px solid #e0f2fe;">${idx + 1}번</span>
                     `;
                 }
                 area.appendChild(div);
@@ -3040,9 +3040,9 @@
                 if (!url) return;
                 const div = document.createElement('div'); div.className = 'existing-img-thumb mb-3';
                 div.innerHTML = `
-                    <img src="${url}" alt="악보${idx + 1}" onerror="this.src=''" class="border-orange-300">
+                    <img src="${url}" alt="악보${idx + 1}" onerror="this.src=''" class="border-sky-300">
                     <span class="del-btn" onclick="markExistingImageDeleted(${i}, ${idx})"><i class="fas fa-times"></i></span>
-                    <div style="font-size:11px;color:#b45309;font-weight:900;text-align:center;margin-top:8px;background:#fef3c7;padding:4px;border-radius:8px;border:1px solid #fde68a;">${idx + 1}번</div>
+                    <div style="font-size:11px;color:#0369a1;font-weight:900;text-align:center;margin-top:8px;background:#e0f2fe;padding:4px;border-radius:8px;border:1px solid #bae6fd;">${idx + 1}번</div>
                 `;
                 list.appendChild(div);
             });
@@ -3076,9 +3076,9 @@
                     const statusEl = document.getElementById(`currentSheetMusicStatus_${i}`);
                     if (song.sheetMusicUrl) {
                         songStates[i].currentSheetMusicUrl = song.sheetMusicUrl;
-                        statusEl.innerHTML = `<span class="text-amber-800 font-black bg-amber-100 px-4 py-2 rounded-xl border border-amber-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>PDF 등록됨</span>`;
+                        statusEl.innerHTML = `<span class="text-blue-800 font-black bg-blue-100 px-4 py-2 rounded-xl border border-blue-200 shadow-sm"><i class="fas fa-file-pdf mr-2 text-red-500"></i>PDF 등록됨</span>`;
                         document.getElementById(`deletePdfBtn_${i}`).classList.remove('hidden');
-                    } else { statusEl.innerHTML = '<span class="bg-stone-100 text-stone-500 font-bold px-4 py-2 rounded-xl border border-stone-200">등록된 PDF 없음</span>'; }
+                    } else { statusEl.innerHTML = '<span class="bg-slate-100 text-slate-500 font-bold px-4 py-2 rounded-xl border border-slate-200">등록된 PDF 없음</span>'; }
                     if (song.sheetMusicImages && song.sheetMusicImages.length > 0) {
                         songStates[i].currentSheetMusicImages = [...song.sheetMusicImages];
                         document.getElementById(`existingImagesArea_${i}`).classList.remove('hidden');
@@ -3403,7 +3403,7 @@
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-stop mr-1"></i> 구간반복 정지';
-                btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+                btn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
                 btn.classList.add('bg-red-500', 'hover:bg-red-600');
             }
         };
@@ -3422,7 +3422,7 @@
             if (btn) {
                 btn.innerHTML = '<i class="fas fa-repeat mr-1"></i> 구간반복 시작';
                 btn.classList.remove('bg-red-500', 'hover:bg-red-600');
-                btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+                btn.classList.add('bg-blue-500', 'hover:bg-blue-600');
             }
             const wrap = document.getElementById(`videoWrap_${partKey}`);
             if (wrap) restoreVideoIframe(wrap, videoId, partKey);
@@ -3438,34 +3438,34 @@
             if (!videoId) return '';
             const badgeClass = getPartBadgeClass(subtitle);
             return `
-                <div class="bg-white rounded-[1.5rem] shadow-lg border-2 border-orange-50 overflow-hidden flex flex-col h-full hover:shadow-xl hover:-transtone-y-1 transition-transform duration-300 relative group">
-                    <div class="p-3 border-b border-orange-50 bg-orange-50/40 flex justify-between items-center z-10">
+                <div class="bg-white rounded-[1.5rem] shadow-lg border-2 border-sky-50 overflow-hidden flex flex-col h-full hover:shadow-xl hover:-transtone-y-1 transition-transform duration-300 relative group">
+                    <div class="p-3 border-b border-sky-50 bg-sky-50/40 flex justify-between items-center z-10">
                         <div>
-                            <span class="text-xs px-3 py-1.5 rounded-xl border border-orange-100 shadow-sm ${badgeClass}">${subtitle}</span>
-                            <h3 class="font-black text-amber-900 mt-2 text-[15px] line-clamp-1">${title}</h3>
+                            <span class="text-xs px-3 py-1.5 rounded-xl border border-sky-100 shadow-sm ${badgeClass}">${subtitle}</span>
+                            <h3 class="font-black text-blue-900 mt-2 text-[15px] line-clamp-1">${title}</h3>
                         </div>
                         <div class="flex flex-col items-end gap-2">
-                            <span class="text-[10px] font-black text-orange-400">반복재생</span>
+                            <span class="text-[10px] font-black text-sky-400">반복재생</span>
                             <div class="relative inline-block w-[3.5rem] align-middle select-none">
                                 <input type="checkbox" id="toggle_${partKey}" onchange="toggleRepeat('${videoId}', '${partKey}', this.checked)"
                                     class="toggle-checkbox absolute block w-7 h-7 rounded-full bg-white border-[4px] appearance-none cursor-pointer"/>
-                                <label for="toggle_${partKey}" class="toggle-label block overflow-hidden h-7 rounded-full bg-orange-100 cursor-pointer border-2 border-white shadow-inner"></label>
+                                <label for="toggle_${partKey}" class="toggle-label block overflow-hidden h-7 rounded-full bg-sky-100 cursor-pointer border-2 border-white shadow-inner"></label>
                             </div>
                         </div>
                     </div>
-                    <div id="videoWrap_${partKey}" data-video-id="${videoId}" data-part-label="${subtitle}" class="aspect-video w-full bg-amber-950 relative flex-1 border-t-2 border-white/50">
+                    <div id="videoWrap_${partKey}" data-video-id="${videoId}" data-part-label="${subtitle}" class="aspect-video w-full bg-blue-950 relative flex-1 border-t-2 border-white/50">
                         ${videoIframeHtml(partKey, videoId)}
                     </div>
-                    <div class="p-3 border-t-2 border-orange-50 bg-orange-50/40">
-                        <p class="text-[11px] font-black text-amber-500 mb-2 flex items-center gap-1"><i class="fas fa-repeat"></i> 구간 반복 연습</p>
+                    <div class="p-3 border-t-2 border-sky-50 bg-sky-50/40">
+                        <p class="text-[11px] font-black text-blue-500 mb-2 flex items-center gap-1"><i class="fas fa-repeat"></i> 구간 반복 연습</p>
                         <div class="flex items-center gap-2">
                             <input type="number" min="0" step="1" inputmode="numeric" id="startSec_${partKey}" placeholder="시작(초)"
-                                class="w-0 flex-1 min-w-0 bg-white border-2 border-orange-100 rounded-lg px-2 py-2 text-sm font-bold text-amber-900 focus:border-amber-400 outline-none">
-                            <span class="text-amber-300 font-black">~</span>
+                                class="w-0 flex-1 min-w-0 bg-white border-2 border-sky-100 rounded-lg px-2 py-2 text-sm font-bold text-blue-900 focus:border-blue-400 outline-none">
+                            <span class="text-blue-300 font-black">~</span>
                             <input type="number" min="0" step="1" inputmode="numeric" id="endSec_${partKey}" placeholder="종료(초)"
-                                class="w-0 flex-1 min-w-0 bg-white border-2 border-orange-100 rounded-lg px-2 py-2 text-sm font-bold text-amber-900 focus:border-amber-400 outline-none">
+                                class="w-0 flex-1 min-w-0 bg-white border-2 border-sky-100 rounded-lg px-2 py-2 text-sm font-bold text-blue-900 focus:border-blue-400 outline-none">
                             <button id="sectionBtn_${partKey}" onclick="toggleSectionRepeat('${partKey}')"
-                                class="shrink-0 px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black rounded-lg shadow-sm transition-all whitespace-nowrap">
+                                class="shrink-0 px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xs font-black rounded-lg shadow-sm transition-all whitespace-nowrap">
                                 <i class="fas fa-repeat mr-1"></i>구간반복 시작
                             </button>
                         </div>
@@ -3477,39 +3477,39 @@
         function renderPdfContainer(title, date, url, index) {
             if (!url) return ''; const containerId = `pdf-container-${index}`;
             return `
-                <div class="bg-white rounded-[1.5rem] shadow-lg border border-orange-100 overflow-hidden mb-6 mt-4 w-full max-w-none mx-0">
-                    <div class="p-3 md:p-4 border-b border-orange-100 bg-gradient-to-r from-orange-50 to-white sticky top-0 z-10 flex justify-between items-center shadow-sm">
-                        <h3 class="font-black text-amber-900 text-base md:text-lg truncate pr-2 flex items-center">
-                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center mr-3 shadow-sm border border-orange-50"><i class="fas fa-file-pdf text-red-500 text-xl"></i></div>
+                <div class="bg-white rounded-[1.5rem] shadow-lg border border-sky-100 overflow-hidden mb-6 mt-4 w-full max-w-none mx-0">
+                    <div class="p-3 md:p-4 border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white sticky top-0 z-10 flex justify-between items-center shadow-sm">
+                        <h3 class="font-black text-blue-900 text-base md:text-lg truncate pr-2 flex items-center">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center mr-3 shadow-sm border border-sky-50"><i class="fas fa-file-pdf text-red-500 text-xl"></i></div>
                             [${date}] ${title} 악보
                         </h3>
                         <button onclick="openPdfModal('${containerId}', '[${date}] ${title}')"
-                            class="text-sm font-black text-white bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 rounded-xl shadow-md hover:from-amber-500 hover:to-orange-600 hover:-transtone-y-1 transition-transform whitespace-nowrap flex items-center gap-2">
+                            class="text-sm font-black text-white bg-gradient-to-r from-blue-400 to-sky-500 px-4 py-2 rounded-xl shadow-md hover:from-blue-500 hover:to-sky-600 hover:-transtone-y-1 transition-transform whitespace-nowrap flex items-center gap-2">
                             <i class="fas fa-expand"></i>확대
                         </button>
                     </div>
-                    <div id="${containerId}" data-pdf-url="${url}" class="pdf-viewer w-full bg-stone-50 p-0 flex flex-col gap-2 min-h-[240px]"></div>
+                    <div id="${containerId}" data-pdf-url="${url}" class="pdf-viewer w-full bg-slate-50 p-0 flex flex-col gap-2 min-h-[240px]"></div>
                 </div>`;
         }
 
         function renderImagesContainer(title, date, images, index) {
             if (!images || images.length === 0) return '';
-            const imgsHtml = images.map((url, i) => `<img src="${url}" alt="${title} 악보 ${i + 1}페이지" loading="lazy" class="w-full h-auto bg-white shadow-sm border border-stone-100 mb-2 max-w-full object-contain" onerror="this.style.display='none'">`).join('');
+            const imgsHtml = images.map((url, i) => `<img src="${url}" alt="${title} 악보 ${i + 1}페이지" loading="lazy" class="w-full h-auto bg-white shadow-sm border border-slate-100 mb-2 max-w-full object-contain" onerror="this.style.display='none'">`).join('');
             return `
-                <div class="bg-white rounded-[1.5rem] shadow-lg border border-orange-100 overflow-hidden mb-6 mt-4 w-full max-w-none mx-0">
-                    <div class="p-3 md:p-4 border-b border-orange-100 bg-gradient-to-r from-orange-50 to-white sticky top-0 z-10 flex items-center shadow-sm">
-                        <h3 class="font-black text-amber-900 text-base md:text-lg truncate flex items-center">
-                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center mr-3 shadow-sm border border-orange-50"><i class="fas fa-images text-amber-500 text-xl"></i></div>
-                            [${date}] ${title} 악보 <span class="bg-amber-100 text-amber-700 px-3 py-1.5 rounded-xl ml-3 text-sm border border-amber-200">${images.length}장</span>
+                <div class="bg-white rounded-[1.5rem] shadow-lg border border-sky-100 overflow-hidden mb-6 mt-4 w-full max-w-none mx-0">
+                    <div class="p-3 md:p-4 border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white sticky top-0 z-10 flex items-center shadow-sm">
+                        <h3 class="font-black text-blue-900 text-base md:text-lg truncate flex items-center">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center mr-3 shadow-sm border border-sky-50"><i class="fas fa-images text-blue-500 text-xl"></i></div>
+                            [${date}] ${title} 악보 <span class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-xl ml-3 text-sm border border-blue-200">${images.length}장</span>
                         </h3>
                     </div>
-                    <div class="w-full bg-stone-50 p-1 md:p-2 flex flex-col gap-2">${imgsHtml}</div>
+                    <div class="w-full bg-slate-50 p-1 md:p-2 flex flex-col gap-2">${imgsHtml}</div>
                 </div>`;
         }
 
         async function loadPdfToCanvas(url, containerId) {
             const container = document.getElementById(containerId); if (!container) return;
-            container.innerHTML = '<div class="py-16 text-center bg-white/80 rounded-3xl animate-pulse border-2 border-orange-100 shadow-sm"><i class="fas fa-spinner fa-spin text-4xl text-amber-400 mb-4"></i><p class="text-amber-800 font-black">악보를 예쁘게 그리는 중...</p></div>';
+            container.innerHTML = '<div class="py-16 text-center bg-white/80 rounded-3xl animate-pulse border-2 border-sky-100 shadow-sm"><i class="fas fa-spinner fa-spin text-4xl text-blue-400 mb-4"></i><p class="text-blue-800 font-black">악보를 예쁘게 그리는 중...</p></div>';
             try {
                 const pdf = await pdfjsLib.getDocument(url).promise; container.innerHTML = '';
                 for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
@@ -3559,11 +3559,11 @@
             clearAllSectionPlayers();
             document.getElementById('homeView').classList.add('hidden'); document.getElementById('practiceView').classList.remove('hidden'); window.scrollTo(0, 0);
             const container = document.getElementById('practiceContainer');
-            container.innerHTML = '<div class="flex justify-center py-32"><div class="bg-white p-8 rounded-[2rem] shadow-lg text-center border-2 border-orange-100"><i class="fas fa-compact-disc fa-spin text-5xl text-amber-400 mb-6 block"></i><p class="text-amber-900 font-black text-xl">찬양 연습 준비중...</p></div></div>';
+            container.innerHTML = '<div class="flex justify-center py-32"><div class="bg-white p-8 rounded-[2rem] shadow-lg text-center border-2 border-sky-100"><i class="fas fa-compact-disc fa-spin text-5xl text-blue-400 mb-6 block"></i><p class="text-blue-900 font-black text-xl">찬양 연습 준비중...</p></div></div>';
             const parts = getSelectedParts(); const isAll = parts.includes('전체');
             logPracticeClick(parts, type);
             try {
-                let videosHtml = '<div class="space-y-8">'; let sheetsHtml = '<div class="mt-10 pt-5 border-t-2 border-dashed border-orange-200">'; let sheetEntries = [];
+                let videosHtml = '<div class="space-y-8">'; let sheetsHtml = '<div class="mt-10 pt-5 border-t-2 border-dashed border-sky-200">'; let sheetEntries = [];
                 if (type === '고정') {
                     document.getElementById('practiceTitle').innerText = '고정송 연습';
                     const docSnap = await getDoc(doc(db, FIXED_COL, "current"));
@@ -3605,7 +3605,7 @@
                                 else if (song.sheetMusicImages && song.sheetMusicImages.length > 0) { sheetEntries.push({ type: 'images', images: song.sheetMusicImages, title, date, idx: sIdx }); sheetsHtml += renderImagesContainer(title, date, song.sheetMusicImages, sIdx); }
                             });
                         } else {
-                            videosHtml += `<div class="bg-white p-12 rounded-[2rem] text-center border-2 border-dashed border-orange-200 mb-12 shadow-sm"><i class="fas fa-box-open mb-6 text-6xl text-orange-300"></i><br><span class="font-black text-2xl text-amber-800">${date}</span><p class="text-amber-600 font-bold mt-3 text-lg">아직 등록된 곡이 없습니다.</p></div>`;
+                            videosHtml += `<div class="bg-white p-12 rounded-[2rem] text-center border-2 border-dashed border-sky-200 mb-12 shadow-sm"><i class="fas fa-box-open mb-6 text-6xl text-sky-300"></i><br><span class="font-black text-2xl text-blue-800">${date}</span><p class="text-blue-600 font-bold mt-3 text-lg">아직 등록된 곡이 없습니다.</p></div>`;
                         }
                     }
                     videosHtml += '</div>'; sheetsHtml += '</div>';
@@ -3616,7 +3616,7 @@
         };
 
         function buildFixedSection(name, icon, data, isAll, parts, prefix) {
-            let html = `<div><h2 class="font-black text-2xl md:text-3xl text-amber-900 mb-5 flex items-center bg-white py-3 px-4 rounded-[1.5rem] shadow-sm inline-flex border-2 border-orange-50"><div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center mr-3 text-amber-500 shadow-inner"><i class="fas ${icon}"></i></div> ${name}</h2>`;
+            let html = `<div><h2 class="font-black text-2xl md:text-3xl text-blue-900 mb-5 flex items-center bg-white py-3 px-4 rounded-[1.5rem] shadow-sm inline-flex border-2 border-sky-50"><div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mr-3 text-blue-500 shadow-inner"><i class="fas ${icon}"></i></div> ${name}</h2>`;
             html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">`;
             if (isAll || parts.includes('합창')) html += renderVideo(name, '합창', getYoutubeId(data.full), `${prefix}_full`);
             if (isAll || parts.includes('소프라노')) html += renderVideo(name, '소프라노', getYoutubeId(data.soprano), `${prefix}_sop`);
@@ -3633,7 +3633,7 @@
             const label = totalSongs > 1
                 ? `${date} · ${songIdx + 1}번곡${song.title ? ' - ' + escapeHtml(song.title) : ''}`
                 : date;
-            return `<h2 class="font-black text-2xl md:text-3xl text-amber-900 mb-5 flex items-center bg-white py-3 px-4 rounded-[1.5rem] shadow-sm inline-flex border-2 border-orange-50"><div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center mr-3 text-amber-500 shadow-inner"><i class="fas fa-calendar-check"></i></div> ${label}</h2>`;
+            return `<h2 class="font-black text-2xl md:text-3xl text-blue-900 mb-5 flex items-center bg-white py-3 px-4 rounded-[1.5rem] shadow-sm inline-flex border-2 border-sky-50"><div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mr-3 text-blue-500 shadow-inner"><i class="fas fa-calendar-check"></i></div> ${label}</h2>`;
         }
 
         function renderWeeklySongVideosGrid(song, title, isAll, parts, keyBase) {
@@ -3652,7 +3652,7 @@
             document.getElementById('homeView').classList.add('hidden'); document.getElementById('practiceView').classList.remove('hidden');
             document.getElementById('pastDateSelector').classList.remove('hidden'); document.getElementById('practiceTitle').innerText = '기존 곡 연습'; window.scrollTo(0, 0);
             const container = document.getElementById('practiceContainer');
-            container.innerHTML = '<div class="flex justify-center py-20"><div class="bg-orange-50 p-6 rounded-[1.5rem] border-2 border-orange-200 text-center shadow-sm"><i class="fas fa-hand-point-up text-4xl text-amber-400 mb-4 block"></i><p class="text-amber-900 font-black text-xl">위에서 날짜를 콕! 찍어주세요.</p></div></div>' + renderPracticeFooter();
+            container.innerHTML = '<div class="flex justify-center py-20"><div class="bg-sky-50 p-6 rounded-[1.5rem] border-2 border-sky-200 text-center shadow-sm"><i class="fas fa-hand-point-up text-4xl text-blue-400 mb-4 block"></i><p class="text-blue-900 font-black text-xl">위에서 날짜를 콕! 찍어주세요.</p></div></div>' + renderPracticeFooter();
             const dropdown = document.getElementById('pastDateDropdown'); dropdown.innerHTML = '<option value="">날짜 목록 불러오는 중...</option>';
             try {
                 const snap = await getDocs(query(collection(db, WEEKLY_COL))); let dates = []; snap.forEach(d => dates.push({ date: d.id, title: d.data().title || '' }));
@@ -3664,7 +3664,7 @@
         window.loadPastPractice = async () => {
             clearAllSectionPlayers();
             const date = document.getElementById('pastDateDropdown').value; const container = document.getElementById('practiceContainer'); if (!date) { container.innerHTML = renderPracticeFooter(); return; }
-            container.innerHTML = '<div class="flex justify-center py-32"><div class="bg-white p-8 rounded-[2rem] shadow-lg text-center border-2 border-orange-100"><i class="fas fa-compact-disc fa-spin text-5xl text-amber-400 mb-6 block"></i><p class="text-amber-900 font-black text-xl">찬양 연습 준비중...</p></div></div>';
+            container.innerHTML = '<div class="flex justify-center py-32"><div class="bg-white p-8 rounded-[2rem] shadow-lg text-center border-2 border-sky-100"><i class="fas fa-compact-disc fa-spin text-5xl text-blue-400 mb-6 block"></i><p class="text-blue-900 font-black text-xl">찬양 연습 준비중...</p></div></div>';
             const parts = getSelectedParts(); const isAll = parts.includes('전체');
             logPracticeClick(parts, '기존');
             try {
@@ -3680,8 +3680,8 @@
                         videosHtml += renderWeeklySongVideosGrid(song, title, isAll, parts, keyBase);
                         videosHtml += `</div>`;
                         const pastIdx = `past_${songIdx}`;
-                        if (song.sheetMusicUrl) { sheetsHtml += `<div class="mt-10 pt-5 border-t-2 border-dashed border-orange-200">${renderPdfContainer(title, date, song.sheetMusicUrl, pastIdx)}</div>`; }
-                        else if (song.sheetMusicImages && song.sheetMusicImages.length > 0) { sheetsHtml += `<div class="mt-10 pt-5 border-t-2 border-dashed border-orange-200">${renderImagesContainer(title, date, song.sheetMusicImages, pastIdx)}</div>`; }
+                        if (song.sheetMusicUrl) { sheetsHtml += `<div class="mt-10 pt-5 border-t-2 border-dashed border-sky-200">${renderPdfContainer(title, date, song.sheetMusicUrl, pastIdx)}</div>`; }
+                        else if (song.sheetMusicImages && song.sheetMusicImages.length > 0) { sheetsHtml += `<div class="mt-10 pt-5 border-t-2 border-dashed border-sky-200">${renderImagesContainer(title, date, song.sheetMusicImages, pastIdx)}</div>`; }
                     });
                 }
                 videosHtml += '</div>';
@@ -3690,7 +3690,7 @@
                     songs.forEach((song, songIdx) => {
                         if (song.sheetMusicUrl) setTimeout(() => loadPdfToCanvas(song.sheetMusicUrl, `pdf-container-past_${songIdx}`), 100);
                     });
-                } else { container.innerHTML = '<div class="py-20 text-center"><div class="bg-white p-8 rounded-[1.5rem] inline-block shadow-sm border-2 border-orange-100"><i class="fas fa-folder-open text-5xl text-orange-300 mb-4 block"></i><p class="text-amber-700 font-black text-xl">이 파트에는 등록된 곡이 없어요.</p></div></div>' + renderPracticeFooter(); }
+                } else { container.innerHTML = '<div class="py-20 text-center"><div class="bg-white p-8 rounded-[1.5rem] inline-block shadow-sm border-2 border-sky-100"><i class="fas fa-folder-open text-5xl text-sky-300 mb-4 block"></i><p class="text-blue-700 font-black text-xl">이 파트에는 등록된 곡이 없어요.</p></div></div>' + renderPracticeFooter(); }
             } catch (e) { container.innerHTML = '<div class="py-20 text-center"><div class="bg-red-50/90 p-8 rounded-[1.5rem] inline-block border-2 border-red-200 shadow-lg"><p class="text-red-600 font-black text-xl">데이터 로드 실패 😭</p></div></div>' + renderPracticeFooter(); }
         };
     </script>
