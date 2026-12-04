@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./android-chrome-512x512.png">
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#92400e">
+    <meta name="theme-color" content="#0c4a6e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="성가대연습">
@@ -27,129 +27,129 @@
             font-family: 'Nanum Gothic', sans-serif;
         }
 
-        /* ===== 따뜻한 나뭇결 3D 입체 버튼 (파트 선택) ===== */
+        /* ===== 눈빛 아이스 3D 입체 버튼 (파트 선택) ===== */
         .part-checkbox+div {
             transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 1px 3px rgba(217, 119, 6, 0.08);
+            box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08);
             transform: translateY(0);
-            border: 1px solid #fde68a;
+            border: 1px solid #bae6fd;
             background-color: rgba(255, 255, 255, 0.9);
-            color: #b45309;
+            color: #0369a1;
         }
 
         .part-checkbox:checked+div {
-            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.16);
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.18);
             transform: translateY(0);
             border-color: transparent;
             color: white;
         }
 
-        /* 초가을 단풍 테마 파트별 3D 버튼 컬러 */
-        /* 전체/합창: 짙은 밤나무색 */
+        /* 스노우 화이트 테마 파트별 3D 버튼 컬러 */
+        /* 전체/합창: 깊은 밤 네이비 */
         .part-checkbox[value="전체"]:checked+div,
         .part-checkbox[value="합창"]:checked+div {
-            background: #78350f;
-            box-shadow: 0 2px 8px rgba(120, 53, 15, 0.22);
+            background: #1e3a5f;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.25);
         }
 
-        /* 소프라노: 단풍 테라코타 */
+        /* 소프라노: 시안 블루 */
         .part-checkbox-sop:checked+div {
-            background: #c2410c;
-            box-shadow: 0 2px 8px rgba(194, 65, 12, 0.22);
+            background: #0891b2;
+            box-shadow: 0 2px 8px rgba(8, 145, 178, 0.22);
         }
 
-        /* 알토: 호박(Pumpkin) 색 */
+        /* 알토: 스카이 블루 */
         .part-checkbox-alto:checked+div {
-            background: #d97706;
-            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+            background: #0284c7;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
         }
 
-        /* 테너: 겨자빛 올리브골드 */
+        /* 테너: 인디고 */
         .part-checkbox-tenor:checked+div {
-            background: #a16207;
-            box-shadow: 0 2px 8px rgba(161, 98, 7, 0.22);
+            background: #4338ca;
+            box-shadow: 0 2px 8px rgba(67, 56, 202, 0.22);
         }
 
-        /* 베이스: 짙은 커피브라운 */
+        /* 베이스: 슬레이트 그레이 */
         .part-checkbox-bass:checked+div {
-            background: #57534e;
-            box-shadow: 0 2px 8px rgba(87, 83, 78, 0.22);
+            background: #475569;
+            box-shadow: 0 2px 8px rgba(71, 85, 105, 0.22);
         }
 
-        /* ===== 동글동글 3D 토글 스위치 (도토리 느낌) ===== */
+        /* ===== 동글동글 3D 토글 스위치 ===== */
         .toggle-checkbox:checked {
             left: 1.75rem;
         }
 
         .toggle-checkbox:checked+.toggle-label {
-            background-color: #d97706;
+            background-color: #0284c7;
         }
 
         .toggle-checkbox {
             left: 0;
             z-index: 1;
             border-color: #ffffff;
-            box-shadow: 0 4px 6px rgba(217, 119, 6, 0.2);
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.25);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .toggle-label {
             width: 3.5rem;
             height: 1.75rem;
-            background-color: #fef3c7;
+            background-color: #e0f2fe;
             border-radius: 9999px;
-            box-shadow: inset 0 2px 5px rgba(146, 64, 14, 0.15);
+            box-shadow: inset 0 2px 5px rgba(3, 105, 161, 0.15);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ===== 따뜻한 낙엽 뱃지 ===== */
+        /* ===== 스노우 화이트 뱃지 ===== */
         .badge-soprano {
-            background: #ffedd5;
-            color: #c2410c;
+            background: #cffafe;
+            color: #0e7490;
             font-weight: 900;
         }
 
         .badge-alto {
-            background: #fef3c7;
-            color: #b45309;
+            background: #e0f2fe;
+            color: #0369a1;
             font-weight: 900;
         }
 
         .badge-tenor {
-            background: #fef9c3;
-            color: #854d0e;
+            background: #e0e7ff;
+            color: #3730a3;
             font-weight: 900;
         }
 
         .badge-bass {
-            background: #f5f5f4;
-            color: #44403c;
+            background: #f1f5f9;
+            color: #334155;
             font-weight: 900;
         }
 
         .badge-full {
-            background: #fde68a;
-            color: #78350f;
+            background: #dbeafe;
+            color: #1e3a5f;
             font-weight: 900;
         }
 
         .label-soprano {
-            color: #c2410c;
+            color: #0e7490;
             font-weight: 900;
         }
 
         .label-alto {
-            color: #b45309;
+            color: #0369a1;
             font-weight: 900;
         }
 
         .label-tenor {
-            color: #854d0e;
+            color: #3730a3;
             font-weight: 900;
         }
 
         .label-bass {
-            color: #44403c;
+            color: #334155;
             font-weight: 900;
         }
 
@@ -181,7 +181,7 @@
             object-fit: cover;
             border-radius: 20px;
             border: 3px solid white;
-            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.15);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.15);
             transition: all 0.2s;
         }
 
@@ -218,26 +218,26 @@
         .img-slot-empty {
             width: 64px;
             height: 64px;
-            border: 3px dashed #fcd34d;
+            border: 3px dashed #bae6fd;
             border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #f59e0b;
+            color: #0ea5e9;
             font-size: 24px;
             cursor: pointer;
             background: rgba(255, 255, 255, 0.6);
-            box-shadow: 0 8px 15px rgba(245, 158, 11, 0.05);
+            box-shadow: 0 8px 15px rgba(14, 165, 233, 0.08);
             transition: all 0.3s ease;
             backdrop-filter: blur(4px);
         }
 
         .img-slot-empty:hover {
-            border-color: #d97706;
-            background: #fef3c7;
-            color: #b45309;
+            border-color: #0284c7;
+            background: #e0f2fe;
+            color: #0369a1;
             transform: translateY(-3px);
-            box-shadow: 0 12px 20px rgba(217, 119, 6, 0.2);
+            box-shadow: 0 12px 20px rgba(2, 132, 199, 0.2);
         }
 
         .existing-img-thumb {
@@ -246,7 +246,7 @@
             margin-right: 8px;
         }
 
-        /* 은행잎 낙엽 스크롤바 */
+        /* 눈송이 스크롤바 */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -257,12 +257,12 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #fde68a;
+            background: #bae6fd;
             border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #fcd34d;
+            background: #7dd3fc;
         }
 
         /* 앱 전체 공통 버튼 눌림 효과: 살짝 밝아지면서 눌리는 느낌 (개별 버튼 클래스 건드릴 필요 없음)
@@ -283,7 +283,7 @@
 </head>
 
 <body
-    class="bg-gradient-to-br from-amber-50 via-orange-100 to-orange-50 font-sans text-stone-800 pb-24 relative min-h-screen selection:bg-orange-200">
+    class="bg-gradient-to-br from-sky-50 via-blue-50 to-slate-50 font-sans text-slate-800 pb-24 relative min-h-screen selection:bg-sky-200">
 
     <div id="wechatOverlay"
         class="hidden fixed inset-0 z-[9999] bg-amber-950/80 flex flex-col items-center pt-10 px-6 backdrop-blur-md overflow-y-auto pb-10">
@@ -321,20 +321,20 @@
             <div class="flex-1 flex flex-col items-center justify-start pt-3 md:pt-5">
                 <div class="relative w-full max-w-2xl mb-4 md:mb-5">
                     <div
-                        class="absolute inset-0 bg-gradient-to-r from-amber-300 to-orange-400 rounded-[3rem] blur-xl opacity-40 animate-pulse">
+                        class="absolute inset-0 bg-gradient-to-r from-sky-200 to-blue-300 rounded-[3rem] blur-xl opacity-40 animate-pulse">
                     </div>
                     <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="msyhsgd.jpg"
                         aria-label="무석연합교회 성가대"
-                        class="relative w-full h-auto object-contain rounded-[2rem] shadow-[0_20px_40px_rgba(249,115,22,0.2)] border-[5px] border-white/90 bg-white">
+                        class="relative w-full h-auto object-contain rounded-[2rem] shadow-[0_20px_40px_rgba(56,139,197,0.25)] border-[5px] border-white/90 bg-white">
                         <source src="msyhsgd.mp4" type="video/mp4">
                     </video>
                 </div>
 
                 <div
-                    class="w-full max-w-2xl bg-white/70 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] shadow-[0_20px_50px_-15px_rgba(234,88,12,0.15)] mb-4 md:mb-5 border-4 border-white">
+                    class="w-full max-w-2xl bg-white/70 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] shadow-[0_20px_50px_-15px_rgba(14,116,144,0.15)] mb-4 md:mb-5 border-4 border-white">
                     <h3
-                        class="text-base md:text-lg font-black text-orange-500 mb-3 uppercase tracking-widest text-center flex flex-wrap items-center justify-center gap-2">
-                        <i class="fas fa-leaf"></i> 연습할 파트 설정 <span class="font-bold text-orange-400 tracking-normal">(복수
+                        class="text-base md:text-lg font-black text-sky-600 mb-3 uppercase tracking-widest text-center flex flex-wrap items-center justify-center gap-2">
+                        <i class="fas fa-snowflake"></i> 연습할 파트 설정 <span class="font-bold text-sky-400 tracking-normal">(복수
                             선택 가능)</span>
                     </h3>
                     <div class="grid grid-cols-6 gap-1.5 pt-1 pb-1" id="partSelectionContainer">
@@ -380,67 +380,67 @@
                 <div class="w-full max-w-2xl">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                         <button onclick="openPractice('이번주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(249,115,22,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(249,115,22,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-orange-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-sky-200">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-orange-100 text-orange-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-sky-100 text-sky-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-sun text-xl"></i>
                                 </div>
                                 이번주 곡 연습
                             </span>
-                            <i class="fas fa-chevron-right text-orange-300 group-hover:text-orange-500 transition-colors"></i>
+                            <i class="fas fa-chevron-right text-sky-300 group-hover:text-sky-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('다음주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(249,115,22,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(249,115,22,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-orange-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(14,165,233,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(14,165,233,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-sky-200">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-orange-100 text-orange-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-sky-100 text-sky-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-wind text-xl"></i>
                                 </div>
                                 다음주 곡 연습
                             </span>
                             <i
-                                class="fas fa-chevron-right text-orange-300 group-hover:text-orange-500 transition-colors"></i>
+                                class="fas fa-chevron-right text-sky-300 group-hover:text-sky-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('이번주_다음주')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(120,113,108,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(120,113,108,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-stone-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(71,85,105,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(71,85,105,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-slate-200">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-stone-100 text-stone-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-stone-500 group-hover:text-white transition-all shadow-inner">
-                                    <i class="fas fa-tree text-xl"></i>
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-slate-100 text-slate-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-slate-500 group-hover:text-white transition-all shadow-inner">
+                                    <i class="fas fa-snowflake text-xl"></i>
                                 </div>
                                 이번주 + 다음주 연습
                             </span>
                             <i
-                                class="fas fa-chevron-right text-stone-300 group-hover:text-stone-500 transition-colors"></i>
+                                class="fas fa-chevron-right text-slate-300 group-hover:text-slate-500 transition-colors"></i>
                         </button>
                         <button onclick="openPastPractice()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(244,63,94,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(244,63,94,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-rose-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(37,99,235,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(37,99,235,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-blue-200">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-rose-100 text-rose-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-rose-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-blue-100 text-blue-500 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-history text-xl"></i>
                                 </div>
                                 기존 곡 연습
                             </span>
                             <i
-                                class="fas fa-chevron-right text-rose-300 group-hover:text-rose-500 transition-colors"></i>
+                                class="fas fa-chevron-right text-blue-300 group-hover:text-blue-500 transition-colors"></i>
                         </button>
                         <button onclick="openPractice('고정')"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(217,119,6,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(217,119,6,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-amber-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(124,58,237,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(124,58,237,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-violet-200">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-violet-100 text-violet-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-violet-500 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-church text-xl"></i>
                                 </div>
                                 고정송 연습 (입례/기도/축도)
                             </span>
                             <i
-                                class="fas fa-chevron-right text-amber-300 group-hover:text-amber-500 transition-colors"></i>
+                                class="fas fa-chevron-right text-violet-300 group-hover:text-violet-500 transition-colors"></i>
                         </button>
                         <button onclick="openCoverSongs()"
                             class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(79,70,229,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(79,70,229,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-indigo-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
                                     class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-headphones-simple text-xl"></i>
@@ -452,7 +452,7 @@
                         </button>
                         <button onclick="openChoirVideos()"
                             class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(13,148,136,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(13,148,136,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between md:col-span-2 border-2 border-white hover:border-teal-200">
-                            <span class="flex items-center gap-3 text-amber-900 font-black text-base md:text-lg">
+                            <span class="flex items-center gap-3 text-slate-800 font-black text-base md:text-lg">
                                 <div
                                     class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-teal-100 text-teal-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-video text-xl"></i>
@@ -466,29 +466,29 @@
 
                     <div class="mt-4 pt-1">
                         <button onclick="openApps()"
-                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(194,65,12,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(194,65,12,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-orange-200">
-                            <span class="flex items-center gap-3 text-orange-700 font-black text-base md:text-lg">
+                            class="group w-full p-4 md:p-5 bg-white/80 backdrop-blur-lg rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] hover:shadow-[0_25px_40px_-15px_rgba(8,145,178,0.4)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-between border-2 border-white hover:border-cyan-200">
+                            <span class="flex items-center gap-3 text-cyan-700 font-black text-base md:text-lg">
                                 <div
-                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-orange-100 text-orange-700 flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-600 group-hover:text-white transition-all shadow-inner">
+                                    class="w-10 h-10 md:w-11 md:h-11 rounded-[1rem] bg-cyan-100 text-cyan-700 flex items-center justify-center group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all shadow-inner">
                                     <i class="fas fa-gamepad text-xl"></i>
                                 </div>
                                 cnation 제작 게임/앱
                             </span>
                             <i
-                                class="fas fa-chevron-right text-orange-300 group-hover:text-orange-600 transition-colors"></i>
+                                class="fas fa-chevron-right text-cyan-300 group-hover:text-cyan-600 transition-colors"></i>
                         </button>
                     </div>
 
                     <div class="mt-4 pt-1">
                         <button onclick="openSetup()"
-                            class="w-full py-4 bg-gradient-to-r from-orange-900 to-amber-900 rounded-[1.5rem] shadow-[0_10px_20px_rgba(180,83,9,0.3)] text-white font-black hover:shadow-[0_15px_30px_rgba(180,83,9,0.5)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-center gap-3 border-b-4 border-stone-900 active:transtone-y-0 active:border-b-0">
+                            class="w-full py-4 bg-gradient-to-r from-slate-900 to-blue-950 rounded-[1.5rem] shadow-[0_10px_20px_rgba(15,23,42,0.35)] text-white font-black hover:shadow-[0_15px_30px_rgba(15,23,42,0.5)] hover:-transtone-y-1 transition-all duration-300 flex items-center justify-center gap-3 border-b-4 border-slate-950 active:transtone-y-0 active:border-b-0">
                             <i class="fas fa-gear text-xl"></i> 관리자 설정 (링크/악보)
                         </button>
                     </div>
 
                     <div class="text-center mt-5 pb-2">
                         <button onclick="openVersionHistory()" id="versionFooterBtn"
-                            class="text-[11px] text-stone-300 hover:text-amber-500 font-bold transition-colors">
+                            class="text-[11px] text-slate-300 hover:text-sky-500 font-bold transition-colors">
                             version <span id="versionFooterNumber"></span> <span
                                 class="underline decoration-dotted">(rev. history)</span>
                         </button>
