@@ -3,8 +3,8 @@
   "short_name": "성가대연습",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#92400e",
-  "theme_color": "#92400e",
+  "background_color": "#0c4a6e",
+  "theme_color": "#0c4a6e",
   "icons": [
     {
       "src": "./android-chrome-192x192.png",
