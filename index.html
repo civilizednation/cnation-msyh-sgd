@@ -1555,10 +1555,11 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.8.1';
+        const APP_VERSION = '1.8.2';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.8.2', date: '2026-12-07', title: '악보 이미지 전체화면 보기 속도 개선', detail: '이미지로 등록된 악보는 1페이지를 보여주는 동안 나머지 페이지도 미리 불러와, 다음 장으로 넘길 때 PDF 악보처럼 빠르게 전환되도록 함.' },
             { version: '1.8.1', date: '2026-12-07', title: '악보 아이콘에 "악보" 글자와 입체감 추가', detail: '반복재생 토글 옆 악보 아이콘 위에 "악보" 글자를 추가하고, 아이콘을 밝은 회색 바탕에 눌리는 느낌이 나는 입체 버튼 스타일로 수정.' },
             { version: '1.8.0', date: '2026-12-07', title: '연습화면에 "악보 전체화면 보기" 추가', detail: '반복재생 토글 옆 악보 아이콘을 누르면 영상은 계속 재생되는 채로 악보가 전체화면으로 보이고, 화면 좌/우 터치로 이전/다음 페이지를 넘길 수 있음.' },
             { version: '1.7.0', date: '2026-12-07', title: '커버송 관리에 "수정" 기능 추가', detail: '직접 추가한 성가대 전용 커버송은 제목/음원/앨범 이미지를 관리자모드에서 바로 수정할 수 있음. cnation-ccm-list 공용 음원은 다른 앱과 공유하는 원본이라 수정은 막고 추가/삭제만 유지.' },
@@ -3862,6 +3863,10 @@
         // ===== 연습 화면 "악보 전체화면 보기" — 영상(음악)은 계속 재생되는 채로, 화면 좌/우 터치로 악보를 한 장씩 넘겨본다 =====
         let sheetPagerState = { key: null, type: null, pdf: null, images: null, page: 1, total: 1 };
 
+        function preloadSheetImages(images) {
+            images.forEach(url => { const img = new Image(); img.src = url; });
+        }
+
         window.openSheetMusicPager = async (sheetKey) => {
             const src = window.__sheetMusicSources[sheetKey];
             if (!src) return;
@@ -3873,6 +3878,7 @@
                 sheetPagerState.images = src.images;
                 sheetPagerState.total = src.images.length;
                 renderSheetPagerPage();
+                preloadSheetImages(src.images); // 1페이지를 보여주는 동안 나머지 페이지도 미리 브라우저 캐시에 올려 다음 장 전환을 빠르게 함
                 return;
             }
 
