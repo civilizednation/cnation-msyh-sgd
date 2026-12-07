@@ -1317,6 +1317,18 @@
                 class="flex-1 overflow-y-auto overflow-x-auto p-0 bg-transparent flex flex-col items-stretch gap-2">
             </div>
         </div>
+
+        <div id="sheetMusicPagerModal" class="hidden fixed inset-0 z-[60] bg-black">
+            <div id="sheetMusicPagerContent" class="absolute inset-0 flex items-center justify-center p-2 select-none"></div>
+            <div onclick="sheetPagerPrev()" class="absolute inset-y-0 left-0 w-1/2 z-10" aria-label="이전 페이지"></div>
+            <div onclick="sheetPagerNext()" class="absolute inset-y-0 right-0 w-1/2 z-10" aria-label="다음 페이지"></div>
+            <div id="sheetMusicPagerIndicator"
+                class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 text-white/80 text-xs font-black bg-black/40 px-3 py-1.5 rounded-full pointer-events-none"></div>
+            <button onclick="closeSheetMusicPager()"
+                class="absolute top-4 right-4 z-20 w-11 h-11 bg-white/15 rounded-full text-white text-xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
     </div>
 
     <script type="module">
@@ -1477,6 +1489,9 @@
 
         const pdfjsLib = window['pdfjs-dist/build/pdf'];
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        // 연습화면의 "악보 전체화면 보기" 아이콘이 참조하는 곡별 악보 출처(pdf url 또는 이미지 배열).
+        // 곡(keyBase) 하나에 파트별 영상 카드가 여러 개 있어도 악보는 하나라 키를 공유한다.
+        window.__sheetMusicSources = {};
         const WEEKLY_COL = "cnation-msyh-sgd-weekly";
         const FIXED_COL = "cnation-msyh-sgd-fixed";
         const VISITS_COL = "cnation-msyh-sgd-visits";
@@ -1540,10 +1555,11 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.7.0';
+        const APP_VERSION = '1.8.0';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.8.0', date: '2026-12-07', title: '연습화면에 "악보 전체화면 보기" 추가', detail: '반복재생 토글 옆 악보 아이콘을 누르면 영상은 계속 재생되는 채로 악보가 전체화면으로 보이고, 화면 좌/우 터치로 이전/다음 페이지를 넘길 수 있음.' },
             { version: '1.7.0', date: '2026-12-07', title: '커버송 관리에 "수정" 기능 추가', detail: '직접 추가한 성가대 전용 커버송은 제목/음원/앨범 이미지를 관리자모드에서 바로 수정할 수 있음. cnation-ccm-list 공용 음원은 다른 앱과 공유하는 원본이라 수정은 막고 추가/삭제만 유지.' },
             { version: '1.6.1', date: '2026-12-07', title: '커버송 오디오 재생바 한 번 더 두껍게 조정', detail: '리메이크곡 듣기 화면의 재생바/재생버튼 높이를 기존의 2배로 키움.' },
             { version: '1.6.0', date: '2026-12-06', title: '"홈화면 바로가기 만들기" 메뉴 추가', detail: '관리자 설정 버튼 위에 홈 화면 바로가기 추가 메뉴 신설. 안드로이드는 버튼 한 번으로 바로 추가, 아이폰은 Safari 공유 버튼으로 추가하는 방법을 단계별 그림으로 안내.' },
@@ -3729,9 +3745,14 @@
         }
 
         // 비디오 카드 렌더링: 속도 우선으로 blur와 무거운 그림자를 줄임
-        function renderVideo(title, subtitle, videoId, partKey) {
+        function renderVideo(title, subtitle, videoId, partKey, sheetKey) {
             if (!videoId) return '';
             const badgeClass = getPartBadgeClass(subtitle);
+            const sheetBtnHtml = sheetKey ? `
+                <button onclick="openSheetMusicPager('${sheetKey}')"
+                    class="w-7 h-7 rounded-lg bg-sky-100 text-sky-500 hover:bg-sky-200 active:scale-95 flex items-center justify-center transition-all shrink-0" title="악보 전체화면 보기">
+                    <i class="fas fa-music text-xs"></i>
+                </button>` : '';
             return `
                 <div class="bg-white rounded-[1.5rem] shadow-lg border-2 border-sky-50 overflow-hidden flex flex-col h-full hover:shadow-xl hover:-transtone-y-1 transition-transform duration-300 relative group">
                     <div class="p-3 border-b border-sky-50 bg-sky-50/40 flex justify-between items-center z-10">
@@ -3741,10 +3762,13 @@
                         </div>
                         <div class="flex flex-col items-end gap-2">
                             <span class="text-[10px] font-black text-sky-400">반복재생</span>
-                            <div class="relative inline-block w-[3.5rem] align-middle select-none">
-                                <input type="checkbox" id="toggle_${partKey}" onchange="toggleRepeat('${videoId}', '${partKey}', this.checked)"
-                                    class="toggle-checkbox absolute block w-7 h-7 rounded-full bg-white border-[4px] appearance-none cursor-pointer"/>
-                                <label for="toggle_${partKey}" class="toggle-label block overflow-hidden h-7 rounded-full bg-sky-100 cursor-pointer border-2 border-white shadow-inner"></label>
+                            <div class="flex items-center gap-2">
+                                ${sheetBtnHtml}
+                                <div class="relative inline-block w-[3.5rem] align-middle select-none">
+                                    <input type="checkbox" id="toggle_${partKey}" onchange="toggleRepeat('${videoId}', '${partKey}', this.checked)"
+                                        class="toggle-checkbox absolute block w-7 h-7 rounded-full bg-white border-[4px] appearance-none cursor-pointer"/>
+                                    <label for="toggle_${partKey}" class="toggle-label block overflow-hidden h-7 rounded-full bg-sky-100 cursor-pointer border-2 border-white shadow-inner"></label>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3828,6 +3852,85 @@
             const modalContent = document.getElementById('pdfModalContent'); const srcContainer = document.getElementById(modalContent.dataset.srcContainerId);
             if (srcContainer) { while (modalContent.firstChild) srcContainer.appendChild(modalContent.firstChild); }
             document.getElementById('pdfModal').classList.add('hidden'); document.body.style.overflow = '';
+        };
+
+        // ===== 연습 화면 "악보 전체화면 보기" — 영상(음악)은 계속 재생되는 채로, 화면 좌/우 터치로 악보를 한 장씩 넘겨본다 =====
+        let sheetPagerState = { key: null, type: null, pdf: null, images: null, page: 1, total: 1 };
+
+        window.openSheetMusicPager = async (sheetKey) => {
+            const src = window.__sheetMusicSources[sheetKey];
+            if (!src) return;
+            sheetPagerState = { key: sheetKey, type: src.type, pdf: null, images: null, page: 1, total: 1 };
+            document.getElementById('sheetMusicPagerModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            if (src.type === 'images') {
+                sheetPagerState.images = src.images;
+                sheetPagerState.total = src.images.length;
+                renderSheetPagerPage();
+                return;
+            }
+
+            document.getElementById('sheetMusicPagerContent').innerHTML =
+                '<p class="text-white/70 font-black"><i class="fas fa-spinner fa-spin mr-2"></i>악보를 불러오는 중...</p>';
+            try {
+                const pdf = await pdfjsLib.getDocument(src.url).promise;
+                if (sheetPagerState.key !== sheetKey) return; // 그 사이 닫혔거나 다른 곡으로 바뀜
+                sheetPagerState.pdf = pdf;
+                sheetPagerState.total = pdf.numPages;
+                await renderSheetPagerPage();
+            } catch (error) {
+                if (sheetPagerState.key !== sheetKey) return;
+                document.getElementById('sheetMusicPagerContent').innerHTML =
+                    '<p class="text-white/80 font-black"><i class="fas fa-life-ring mr-2"></i>악보를 불러오지 못했어요.</p>';
+            }
+        };
+
+        async function renderSheetPagerPage() {
+            const area = document.getElementById('sheetMusicPagerContent');
+            document.getElementById('sheetMusicPagerIndicator').textContent = `${sheetPagerState.page} / ${sheetPagerState.total}`;
+
+            if (sheetPagerState.type === 'images') {
+                area.innerHTML = `<img src="${sheetPagerState.images[sheetPagerState.page - 1]}" class="max-w-full max-h-full object-contain" alt="악보 ${sheetPagerState.page}페이지">`;
+                return;
+            }
+
+            const myKey = sheetPagerState.key, myPage = sheetPagerState.page;
+            area.innerHTML = '<p class="text-white/70 font-black"><i class="fas fa-spinner fa-spin mr-2"></i>불러오는 중...</p>';
+            try {
+                const page = await sheetPagerState.pdf.getPage(myPage);
+                if (sheetPagerState.key !== myKey || sheetPagerState.page !== myPage) return; // 그 사이 페이지가 또 바뀜
+                const dpr = window.devicePixelRatio || 1;
+                const unscaled = page.getViewport({ scale: 1 });
+                const scale = Math.min(window.innerWidth / unscaled.width, (window.innerHeight - 70) / unscaled.height) * dpr;
+                const viewport = page.getViewport({ scale });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width; canvas.height = viewport.height;
+                canvas.style.width = (viewport.width / dpr) + 'px'; canvas.style.height = (viewport.height / dpr) + 'px';
+                canvas.className = 'bg-white shadow-2xl';
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                if (sheetPagerState.key !== myKey || sheetPagerState.page !== myPage) return;
+                area.innerHTML = ''; area.appendChild(canvas);
+            } catch (error) {
+                if (sheetPagerState.key !== myKey || sheetPagerState.page !== myPage) return;
+                area.innerHTML = '<p class="text-white/80 font-black"><i class="fas fa-life-ring mr-2"></i>악보를 불러오지 못했어요.</p>';
+            }
+        }
+
+        window.sheetPagerNext = () => {
+            if (sheetPagerState.page >= sheetPagerState.total) return;
+            sheetPagerState.page++;
+            renderSheetPagerPage();
+        };
+        window.sheetPagerPrev = () => {
+            if (sheetPagerState.page <= 1) return;
+            sheetPagerState.page--;
+            renderSheetPagerPage();
+        };
+        window.closeSheetMusicPager = () => {
+            document.getElementById('sheetMusicPagerModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            sheetPagerState = { key: null, type: null, pdf: null, images: null, page: 1, total: 1 };
         };
 
         // "다음주" 메뉴는 다음 주(1주 후)부터 4주 후까지의 범위에서, 등록되어 있는 주를 전부(날짜가 빠른 순으로) 보여준다.
@@ -3932,12 +4035,18 @@
         }
 
         function renderWeeklySongVideosGrid(song, title, isAll, parts, keyBase) {
+            const sheetMusic = song.sheetMusicUrl
+                ? { type: 'pdf', url: song.sheetMusicUrl }
+                : (song.sheetMusicImages && song.sheetMusicImages.length > 0 ? { type: 'images', images: song.sheetMusicImages } : null);
+            const sheetKey = sheetMusic ? `sheet_${keyBase}` : null;
+            if (sheetMusic) window.__sheetMusicSources[sheetKey] = sheetMusic;
+
             let html = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">`;
-            if (isAll || parts.includes('합창')) html += renderVideo(title, '합창', getYoutubeId(song.full), `full_${keyBase}`);
-            if (isAll || parts.includes('소프라노')) html += renderVideo(title, '소프라노', getYoutubeId(song.soprano), `sop_${keyBase}`);
-            if (isAll || parts.includes('알토')) html += renderVideo(title, '알토', getYoutubeId(song.alto), `alto_${keyBase}`);
-            if (isAll || parts.includes('테너')) html += renderVideo(title, '테너', getYoutubeId(song.tenor), `tenor_${keyBase}`);
-            if (isAll || parts.includes('베이스')) html += renderVideo(title, '베이스', getYoutubeId(song.bass), `bass_${keyBase}`);
+            if (isAll || parts.includes('합창')) html += renderVideo(title, '합창', getYoutubeId(song.full), `full_${keyBase}`, sheetKey);
+            if (isAll || parts.includes('소프라노')) html += renderVideo(title, '소프라노', getYoutubeId(song.soprano), `sop_${keyBase}`, sheetKey);
+            if (isAll || parts.includes('알토')) html += renderVideo(title, '알토', getYoutubeId(song.alto), `alto_${keyBase}`, sheetKey);
+            if (isAll || parts.includes('테너')) html += renderVideo(title, '테너', getYoutubeId(song.tenor), `tenor_${keyBase}`, sheetKey);
+            if (isAll || parts.includes('베이스')) html += renderVideo(title, '베이스', getYoutubeId(song.bass), `bass_${keyBase}`, sheetKey);
             html += `</div>`;
             return html;
         }
