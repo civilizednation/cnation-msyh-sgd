@@ -1022,7 +1022,7 @@
                 <div id="coverSongsList" class="space-y-3"></div>
                 <div class="text-center mt-8">
                     <button onclick="openCoverSongsAdmin()"
-                        class="text-[11px] text-slate-300 hover:text-indigo-400 font-bold underline decoration-dotted transition-colors">곡추가(관리자모드)</button>
+                        class="text-[11px] text-slate-300 hover:text-indigo-400 font-bold underline decoration-dotted transition-colors">곡 추가/수정/삭제</button>
                 </div>
             </div>
         </div>
@@ -1114,6 +1114,48 @@
                 <button id="coverSongUploadBtn" onclick="uploadCoverSong()"
                     class="w-full py-3 rounded-2xl bg-blue-600 text-white font-black shadow-md hover:bg-blue-700 transition-all">
                     업로드 및 추가
+                </button>
+            </div>
+        </div>
+
+        <div id="coverSongEditModal"
+            class="hidden fixed inset-0 z-50 bg-blue-950/90 backdrop-blur-xl flex flex-col transition-all duration-300">
+            <div
+                class="bg-blue-900/80 text-white p-5 flex items-center justify-between shadow-2xl border-b border-blue-700">
+                <h3 class="font-black text-lg tracking-wide flex-1 truncate pr-4 text-center">곡 정보 수정</h3>
+                <button onclick="closeCoverSongEditModal()"
+                    class="w-12 h-12 bg-white/10 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-sm border border-white/20">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto bg-white p-5 space-y-5">
+                <div>
+                    <label class="block text-sm font-black text-indigo-600 mb-2">제목</label>
+                    <input type="text" id="coverSongEditTitle" placeholder="예: 날 기도하게 하시려고"
+                        class="block w-full bg-indigo-50 border-2 border-indigo-100 rounded-xl px-4 py-3 outline-none focus:bg-white focus:border-indigo-400 transition-all text-blue-900 font-bold text-base">
+                </div>
+                <div>
+                    <label class="block text-sm font-black text-indigo-600 mb-2">음원 파일 (mp3 / wav)</label>
+                    <input type="file" id="coverSongEditFile" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,.mp3,.wav"
+                        onchange="onCoverSongEditFileSelected()"
+                        class="w-full text-sm file:mr-4 file:py-3 file:px-6 file:rounded-[1rem] file:border-0 file:font-black file:bg-indigo-50 file:text-indigo-600 cursor-pointer">
+                    <p id="coverSongEditFileName" class="text-xs font-bold text-slate-400 mt-2">새 파일을 선택하지 않으면 기존 음원이 그대로 유지됩니다.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-black text-indigo-600 mb-2">앨범 이미지 (jpg / png)</label>
+                    <input type="file" id="coverSongEditImage" accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                        onchange="onCoverSongEditImageSelected()"
+                        class="w-full text-sm file:mr-4 file:py-3 file:px-6 file:rounded-[1rem] file:border-0 file:font-black file:bg-indigo-50 file:text-indigo-600 cursor-pointer">
+                    <div class="flex items-center gap-3 mt-2">
+                        <img id="coverSongEditImagePreview" class="hidden w-14 h-14 rounded-xl object-cover border-2 border-indigo-100" alt="">
+                        <p id="coverSongEditImageName" class="text-xs font-bold text-slate-400">새 이미지를 선택하지 않으면 기존 이미지가 그대로 유지됩니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white border-t border-slate-200 shrink-0">
+                <button id="coverSongEditBtn" onclick="saveCoverSongEdit()"
+                    class="w-full py-3 rounded-2xl bg-indigo-600 text-white font-black shadow-md hover:bg-indigo-700 transition-all">
+                    저장
                 </button>
             </div>
         </div>
@@ -1296,7 +1338,7 @@
             document.body.style.overflow = '';
         };
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { initializeFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, query, orderBy, limit, startAfter, addDoc, where, documentId, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { initializeFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, updateDoc, query, orderBy, limit, startAfter, addDoc, where, documentId, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
         const firebaseConfig = {
             apiKey: "AIzaSyCTwOAC_LrrKH8CKepUOTf0pyd9qRv4y_8",
@@ -1498,10 +1540,12 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.6.0';
+        const APP_VERSION = '1.7.0';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.7.0', date: '2026-12-07', title: '커버송 관리에 "수정" 기능 추가', detail: '직접 추가한 성가대 전용 커버송은 제목/음원/앨범 이미지를 관리자모드에서 바로 수정할 수 있음. cnation-ccm-list 공용 음원은 다른 앱과 공유하는 원본이라 수정은 막고 추가/삭제만 유지.' },
+            { version: '1.6.1', date: '2026-12-07', title: '커버송 오디오 재생바 한 번 더 두껍게 조정', detail: '리메이크곡 듣기 화면의 재생바/재생버튼 높이를 기존의 2배로 키움.' },
             { version: '1.6.0', date: '2026-12-06', title: '"홈화면 바로가기 만들기" 메뉴 추가', detail: '관리자 설정 버튼 위에 홈 화면 바로가기 추가 메뉴 신설. 안드로이드는 버튼 한 번으로 바로 추가, 아이폰은 Safari 공유 버튼으로 추가하는 방법을 단계별 그림으로 안내.' },
             { version: '1.5.1', date: '2026-12-05', title: '히어로 영상을 더 자연스러운 루프 버전으로 교체', detail: '눈 내림/촛불 정도의 미세한 움직임만 있어 시작과 끝 프레임이 거의 동일한 영상으로 교체해, 반복 재생 시 끊김이 더 줄어듦.' },
             { version: '1.5.0', date: '2026-12-04', title: '겨울 테마로 전면 개편, 버튼/아이콘 입체감 추가', detail: '상단 히어로 영상을 겨울 느낌으로 교체하고, 전체 화면 색감을 "스노우 화이트" 아이스블루 테마로 바꿈. 버튼 아이콘을 글로시한 그라데이션 3D 아이콘으로, 버튼 자체에도 눌림 효과를 추가.' },
@@ -1630,8 +1674,8 @@
         // id 하나하나가 어느 쪽에 저장돼 있는지 매번 이렇게 확인한다.
         async function getCoverSongDocById(id) {
             const choirSnap = await getDoc(doc(db, CHOIR_COVER_SONGS_COL, id));
-            if (choirSnap.exists()) return choirSnap;
-            return getDoc(doc(db, COVER_SONGS_COL, id));
+            if (choirSnap.exists()) return { snap: choirSnap, source: 'choir' };
+            return { snap: await getDoc(doc(db, COVER_SONGS_COL, id)), source: 'ccm' };
         }
 
         // 곡은 항상 등록되어 있다는 전제이므로, 실패는 성공할 때까지 재시도한다.
@@ -1664,13 +1708,13 @@
                     if (myToken !== coverSongsLoadToken) return;
 
                     const songsById = new Map(
-                        snaps.filter(s => s.exists()).map(s => {
-                            const data = s.data();
+                        snaps.filter(({ snap }) => snap.exists()).map(({ snap, source }) => {
+                            const data = snap.data();
                             // 조합형(NFD)으로 입력된 한글은 완성형(NFC)과 같은 글자처럼 보여도
                             // 일부 기기/폰트에서 font-black(900) 굵기가 적용되지 않아 유독 가늘게
                             // 보일 수 있다 — 표시 전 완성형으로 정규화해 굵기를 통일한다.
                             if (typeof data.title === 'string') data.title = data.title.normalize('NFC');
-                            return [s.id, { id: s.id, ...data }];
+                            return [snap.id, { id: snap.id, ...data, source }];
                         })
                     );
                     const songs = ids.map(id => songsById.get(id)).filter(Boolean);
@@ -2047,6 +2091,7 @@
                 <div class="flex items-center gap-2 bg-white/80 rounded-xl p-3 border-2 border-white shadow-sm">
                     <div class="flex-1 min-w-0">
                         <p class="font-black text-blue-900 text-sm truncate">${escapeHtml(song.title || '')}</p>
+                        ${song.source === 'ccm' ? '<p class="text-[10px] text-slate-400 font-bold truncate">cnation-ccm-list 공용 음원 — 여기서는 수정 불가</p>' : ''}
                     </div>
                     <button onclick="moveCoverSongAdmin(${i}, -1)" ${i === 0 ? 'disabled' : ''}
                         class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 disabled:opacity-30 flex items-center justify-center shrink-0">
@@ -2055,6 +2100,10 @@
                     <button onclick="moveCoverSongAdmin(${i}, 1)" ${i === coverSongsCache.length - 1 ? 'disabled' : ''}
                         class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 disabled:opacity-30 flex items-center justify-center shrink-0">
                         <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <button onclick="${song.source === 'ccm' ? 'alert(\'cnation-ccm-list에서 고른 공용 음원입니다. 다른 앱(CCM 재생)도 함께 쓰는 원본이라 이 화면에서는 수정할 수 없고, 목록에서 빼는 것만 가능합니다.\')' : `openCoverSongEditModal('${song.id}')`}"
+                        class="w-8 h-8 rounded-lg ${song.source === 'ccm' ? 'bg-slate-100 text-slate-300' : 'bg-indigo-50 text-indigo-500'} flex items-center justify-center shrink-0">
+                        <i class="fas fa-pen text-xs"></i>
                     </button>
                     <button onclick="deleteCoverSongAdmin('${song.id}')"
                         class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center shrink-0">
@@ -2184,7 +2233,7 @@
 
         window.addCheckedCoverSongs = async () => {
             if (coverSongsPickerChecked.size === 0) { alert('추가할 곡을 선택해주세요.'); return; }
-            const toAdd = coverSongsPickerSongs.filter(s => coverSongsPickerChecked.has(s.id));
+            const toAdd = coverSongsPickerSongs.filter(s => coverSongsPickerChecked.has(s.id)).map(s => ({ ...s, source: 'ccm' }));
             coverSongsCache = [...toAdd, ...coverSongsCache]; // 새로 추가한 곡이 기존 곡보다 위에 오도록
             await saveCoverSongsOrder();
             closeCoverSongsPicker();
@@ -2261,7 +2310,7 @@
                 };
                 const newDocRef = await addDoc(collection(db, CHOIR_COVER_SONGS_COL), newSongData);
 
-                coverSongsCache = [{ id: newDocRef.id, ...newSongData }, ...coverSongsCache]; // 새로 추가한 곡이 위로
+                coverSongsCache = [{ id: newDocRef.id, ...newSongData, source: 'choir' }, ...coverSongsCache]; // 새로 추가한 곡이 위로
                 await saveCoverSongsOrder();
                 closeCoverSongsUploadModal();
                 renderCoverSongsAdminList();
@@ -2271,6 +2320,91 @@
                 alert('업로드에 실패했습니다. 네트워크 상태를 확인하고 다시 시도해주세요.');
             } finally {
                 btn.innerHTML = '업로드 및 추가'; btn.disabled = false;
+            }
+        };
+
+        // ===== 커버송 수정(직접 추가한 성가대 전용 곡만 — cnation-ccm-list 공용 음원은 수정 불가) =====
+        let coverSongEditingId = null;
+
+        window.openCoverSongEditModal = (id) => {
+            const song = coverSongsCache.find(s => s.id === id);
+            if (!song || song.source === 'ccm') return;
+            coverSongEditingId = id;
+            document.getElementById('coverSongEditTitle').value = song.title || '';
+            document.getElementById('coverSongEditFile').value = '';
+            document.getElementById('coverSongEditFileName').textContent = '새 파일을 선택하지 않으면 기존 음원이 그대로 유지됩니다.';
+            document.getElementById('coverSongEditImage').value = '';
+            const preview = document.getElementById('coverSongEditImagePreview');
+            if (song.imageUrl) { preview.src = song.imageUrl; preview.classList.remove('hidden'); }
+            else { preview.classList.add('hidden'); }
+            document.getElementById('coverSongEditImageName').textContent = '새 이미지를 선택하지 않으면 기존 이미지가 그대로 유지됩니다.';
+            document.getElementById('coverSongEditModal').classList.remove('hidden');
+        };
+        window.closeCoverSongEditModal = () => {
+            document.getElementById('coverSongEditModal').classList.add('hidden');
+            coverSongEditingId = null;
+        };
+        window.onCoverSongEditFileSelected = () => {
+            const f = document.getElementById('coverSongEditFile').files[0];
+            document.getElementById('coverSongEditFileName').textContent = f ? f.name : '새 파일을 선택하지 않으면 기존 음원이 그대로 유지됩니다.';
+        };
+        window.onCoverSongEditImageSelected = () => {
+            const f = document.getElementById('coverSongEditImage').files[0];
+            const preview = document.getElementById('coverSongEditImagePreview');
+            const nameEl = document.getElementById('coverSongEditImageName');
+            if (!f) {
+                nameEl.textContent = '새 이미지를 선택하지 않으면 기존 이미지가 그대로 유지됩니다.';
+                return;
+            }
+            nameEl.textContent = f.name;
+            const reader = new FileReader();
+            reader.onload = (e) => { preview.src = e.target.result; preview.classList.remove('hidden'); };
+            reader.readAsDataURL(f);
+        };
+
+        window.saveCoverSongEdit = async () => {
+            const id = coverSongEditingId;
+            const song = coverSongsCache.find(s => s.id === id);
+            if (!song) return;
+            const title = document.getElementById('coverSongEditTitle').value.trim();
+            const file = document.getElementById('coverSongEditFile').files[0];
+            const imageFile = document.getElementById('coverSongEditImage').files[0];
+            if (!title) { alert('제목을 입력해주세요.'); return; }
+            if (file) {
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (!['mp3', 'wav'].includes(ext)) { alert('mp3 또는 wav 파일만 업로드할 수 있습니다.'); return; }
+            }
+
+            const btn = document.getElementById('coverSongEditBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> 저장 중...'; btn.disabled = true;
+            try {
+                const updates = { title };
+
+                if (file) {
+                    const safeName = file.name.replace(/[^\w.\-가-힣]/g, '_');
+                    const storageRef = ref(storage, `cover-songs-audio/${Date.now()}_${safeName}`);
+                    await uploadBytes(storageRef, file);
+                    updates.mp3Url = await getDownloadURL(storageRef);
+                }
+                if (imageFile) {
+                    const safeImageName = imageFile.name.replace(/[^\w.\-가-힣]/g, '_');
+                    const imageRef = ref(storage, `cover-songs-audio/images/${Date.now()}_${safeImageName}`);
+                    await uploadBytes(imageRef, imageFile);
+                    updates.imageUrl = await getDownloadURL(imageRef);
+                    updates.thumbnailUrl = updates.imageUrl;
+                }
+
+                await updateDoc(doc(db, CHOIR_COVER_SONGS_COL, id), updates);
+
+                coverSongsCache = coverSongsCache.map(s => s.id === id ? { ...s, ...updates } : s);
+                closeCoverSongEditModal();
+                renderCoverSongsAdminList();
+                alert('곡 정보를 수정했습니다.');
+            } catch (error) {
+                console.error('커버송 수정 에러:', error);
+                alert('수정에 실패했습니다. 네트워크 상태를 확인하고 다시 시도해주세요.');
+            } finally {
+                btn.innerHTML = '저장'; btn.disabled = false;
             }
         };
 
