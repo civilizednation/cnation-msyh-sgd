@@ -1804,7 +1804,7 @@
                        반복재생
                    </label>`;
             const audioPlayer = song.mp3Url
-                ? `${playlistBar}<audio id="coverSongAudio" controls class="w-full h-16 mt-2"><source src="${escapeHtml(song.mp3Url)}" type="${audioMimeType}"></audio>
+                ? `${playlistBar}<audio id="coverSongAudio" controls class="w-full h-32 mt-2"><source src="${escapeHtml(song.mp3Url)}" type="${audioMimeType}"></audio>
                    ${loopToggleHtml}`
                 : '';
             // 캔버스는 앨범 이미지와 동일한 전체 정사각형 크기로 두고, 그릴 때만 좌표를 하단 15%
