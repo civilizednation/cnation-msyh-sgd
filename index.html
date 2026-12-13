@@ -330,6 +330,8 @@
                     </video>
                 </div>
 
+                <script src="https://civilizednation.github.io/cnation-cristmas/santa-walker.js" data-size="110"></script>
+
                 <div
                     class="w-full max-w-2xl bg-white/70 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] shadow-[0_20px_50px_-15px_rgba(14,116,144,0.15)] mb-4 md:mb-5 border-4 border-white">
                     <h3
@@ -1635,10 +1637,11 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.10.0';
+        const APP_VERSION = '1.10.1';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.10.1', date: '2026-12-13', title: '홈 화면에 걸어다니는 산타 캐릭터 추가', detail: '연습할 파트 설정 박스 위에 작은 산타 캐릭터가 걸어다니는 크리스마스 장식 추가.' },
             { version: '1.10.0', date: '2026-12-10', title: '"악보 보기" 메뉴 추가', detail: '성가대 영상 보기 위에 악보 보기 메뉴 신설. 음악 재생 없이 날짜/곡을 선택하면 악보만 전체화면으로 보여주고, 화면 좌/우 터치로 페이지를 넘길 수 있음.' },
             { version: '1.9.0', date: '2026-12-08', title: '연습 영상 재생 중 화면 자동 꺼짐 방지', detail: '일반재생/전체반복재생/구간반복 중 어느 하나라도 재생 중이면 휴대폰을 그냥 두어도 화면이 자동으로 꺼지지 않도록 함.' },
             { version: '1.8.2', date: '2026-12-07', title: '악보 이미지 전체화면 보기 속도 개선', detail: '이미지로 등록된 악보는 1페이지를 보여주는 동안 나머지 페이지도 미리 불러와, 다음 장으로 넘길 때 PDF 악보처럼 빠르게 전환되도록 함.' },
