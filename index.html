@@ -1637,10 +1637,11 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.10.1';
+        const APP_VERSION = '1.10.2';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.10.2', date: '2026-12-13', title: '"여러곡 반복 듣기" 재생 순서를 체크한 순서대로 수정', detail: '목록 순서가 아니라 실제로 체크한 순서대로 이어서 재생되도록 수정.' },
             { version: '1.10.1', date: '2026-12-13', title: '홈 화면에 걸어다니는 산타 캐릭터 추가', detail: '연습할 파트 설정 박스 위에 작은 산타 캐릭터가 걸어다니는 크리스마스 장식 추가.' },
             { version: '1.10.0', date: '2026-12-10', title: '"악보 보기" 메뉴 추가', detail: '성가대 영상 보기 위에 악보 보기 메뉴 신설. 음악 재생 없이 날짜/곡을 선택하면 악보만 전체화면으로 보여주고, 화면 좌/우 터치로 페이지를 넘길 수 있음.' },
             { version: '1.9.0', date: '2026-12-08', title: '연습 영상 재생 중 화면 자동 꺼짐 방지', detail: '일반재생/전체반복재생/구간반복 중 어느 하나라도 재생 중이면 휴대폰을 그냥 두어도 화면이 자동으로 꺼지지 않도록 함.' },
@@ -1863,9 +1864,12 @@
         }
 
         // ===== 여러곡 반복 듣기 =====
-        // 음원이 있는 곡 중 원하는 곡들을 고르면, 고른 순서(=목록 순서)대로 이어서 재생하고
+        // 음원이 있는 곡 중 원하는 곡들을 고르면, 체크한 순서대로 이어서 재생하고
         // 마지막 곡이 끝나면 다시 처음 곡으로 돌아가 끝없이 반복한다.
+        // (목록에 보이는 순서가 아니라, 실제로 체크한 순서를 coverSongsPlaylistCheckOrder에 따로 기록해 따른다.)
+        let coverSongsPlaylistCheckOrder = [];
         window.openCoverSongsPlaylistPicker = () => {
+            coverSongsPlaylistCheckOrder = [];
             const playable = coverSongsCache.filter(s => s.mp3Url);
             const listEl = document.getElementById('coverSongsPlaylistPickerList');
             if (playable.length === 0) {
@@ -1877,7 +1881,7 @@
                         : `<div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-700 text-white flex items-center justify-center font-black text-sm shrink-0">${getCoverSongTitleInitial(song.title)}</div>`;
                     return `
                         <label class="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-indigo-50 cursor-pointer select-none transition-colors">
-                            <input type="checkbox" class="cover-song-playlist-check w-4 h-4 accent-indigo-600 cursor-pointer shrink-0" value="${song.id}" onchange="updateCoverSongsPlaylistStartBtn()">
+                            <input type="checkbox" class="cover-song-playlist-check w-4 h-4 accent-indigo-600 cursor-pointer shrink-0" value="${song.id}" onchange="onCoverSongPlaylistCheckChanged(this)">
                             ${thumb}
                             <span class="font-bold text-sm text-gray-800 truncate">${escapeHtml(song.title || '')}</span>
                         </label>`;
@@ -1892,18 +1896,30 @@
             document.getElementById('coverSongsPlaylistPickerModal').classList.add('hidden');
         };
 
+        window.onCoverSongPlaylistCheckChanged = (checkbox) => {
+            if (checkbox.checked) {
+                if (!coverSongsPlaylistCheckOrder.includes(checkbox.value)) coverSongsPlaylistCheckOrder.push(checkbox.value);
+            } else {
+                coverSongsPlaylistCheckOrder = coverSongsPlaylistCheckOrder.filter(id => id !== checkbox.value);
+            }
+            updateCoverSongsPlaylistStartBtn();
+        };
+
         window.toggleCoverSongsPlaylistSelectAll = (checked) => {
-            document.querySelectorAll('.cover-song-playlist-check').forEach(cb => { cb.checked = checked; });
+            const checkboxes = document.querySelectorAll('.cover-song-playlist-check');
+            checkboxes.forEach(cb => { cb.checked = checked; });
+            // 전체 선택/해제는 개별 클릭 순서가 없으므로, 선택 시엔 목록 순서를 체크 순서로 삼고
+            // 해제 시엔 비운다 — 그 뒤 개별로 체크/해제하면 다시 실제 클릭 순서를 따른다.
+            coverSongsPlaylistCheckOrder = checked ? Array.from(checkboxes).map(cb => cb.value) : [];
             updateCoverSongsPlaylistStartBtn();
         };
 
         window.updateCoverSongsPlaylistStartBtn = () => {
-            const checkedCount = document.querySelectorAll('.cover-song-playlist-check:checked').length;
-            document.getElementById('coverSongsPlaylistStartBtn').disabled = checkedCount === 0;
+            document.getElementById('coverSongsPlaylistStartBtn').disabled = coverSongsPlaylistCheckOrder.length === 0;
         };
 
         window.startCoverSongsPlaylist = () => {
-            const ids = Array.from(document.querySelectorAll('.cover-song-playlist-check:checked')).map(cb => cb.value);
+            const ids = coverSongsPlaylistCheckOrder.slice();
             if (ids.length === 0) return;
             coverSongPlaylist = ids;
             coverSongPlaylistIndex = 0;
