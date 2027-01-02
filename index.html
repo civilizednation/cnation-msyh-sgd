@@ -882,6 +882,24 @@
                     class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
                     <div class="flex items-center gap-4">
                         <div
+                            class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-500 flex items-center justify-center shrink-0 shadow-inner">
+                            <i class="fas fa-drum text-2xl"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-black text-blue-900 text-lg">4x4 Drum</h3>
+                            <p class="text-sm text-blue-500 font-bold mt-0.5">리듬 드럼 게임</p>
+                        </div>
+                    </div>
+                    <a href="https://4d.cnation.kr" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-3 bg-gradient-to-r from-blue-400 to-blue-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
+                        실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
+                    <div class="flex items-center gap-4">
+                        <div
                             class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 shadow-inner">
                             <i class="fas fa-folder-open text-2xl"></i>
                         </div>
@@ -964,24 +982,6 @@
                     </div>
                     <a href="https://cnation-td.vercel.app/" target="_blank" rel="noopener noreferrer"
                         class="w-full py-3 bg-gradient-to-r from-indigo-400 to-indigo-600 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
-                        실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-                <div
-                    class="bg-white/80 backdrop-blur-xl rounded-[1.5rem] shadow-[0_15px_30px_-10px_rgba(8,145,178,0.15)] border-2 border-white p-4 md:p-5 flex flex-col gap-3">
-                    <div class="flex items-center gap-4">
-                        <div
-                            class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-500 flex items-center justify-center shrink-0 shadow-inner">
-                            <i class="fas fa-drum text-2xl"></i>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-black text-blue-900 text-lg">4x4 Drum</h3>
-                            <p class="text-sm text-blue-500 font-bold mt-0.5">리듬 드럼 게임</p>
-                        </div>
-                    </div>
-                    <a href="https://cnation-4x4drum.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="w-full py-3 bg-gradient-to-r from-blue-400 to-blue-500 text-white text-center text-base font-black rounded-xl shadow-md hover:-transtone-y-1 hover:shadow-lg transition-all">
                         실행하기 <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i>
                     </a>
                 </div>
@@ -1635,10 +1635,11 @@
         // 큰 변화(새 기능 추가, 저장구조 변경)는 두 번째 자리(minor)를 올린다.
         // 1.0.0은 버전 관리를 시작하기 전까지 쌓여 있던 기존 기능 전체를 가리키는 기준점이고,
         // 그 이후 항목은 이 세션에서 기록이 남아있는 변경들을 시간순으로 정리한 것이다.
-        const APP_VERSION = '1.10.3';
+        const APP_VERSION = '1.11.0';
         // date는 해당 변경이 머지된 git 커밋 날짜(KST 기준). 너무 오래돼 날짜를 특정하기
         // 어려운 1.0.0(버전 관리 시작 이전 기능 모음)만 날짜 없이 비워둔다.
         const VERSION_HISTORY = [
+            { version: '1.11.0', date: '2027-01-02', title: '"4x4 Drum" 속편 완성으로 새 버전 적용', detail: '기존 4x4 Drum 게임의 완성된 속편을 공식 주소(4d.cnation.kr)로 교체하고, 게임/앱 목록 최상단으로 이동.' },
             { version: '1.10.3', date: '2026-12-27', title: '홈 화면 산타 캐릭터 제거', detail: '크리스마스 시즌이 지나 연습할 파트 설정 박스 위 산타 걷기 장식을 제거.' },
             { version: '1.10.2', date: '2026-12-13', title: '"여러곡 반복 듣기" 재생 순서를 체크한 순서대로 수정', detail: '목록 순서가 아니라 실제로 체크한 순서대로 이어서 재생되도록 수정.' },
             { version: '1.10.1', date: '2026-12-13', title: '홈 화면에 걸어다니는 산타 캐릭터 추가', detail: '연습할 파트 설정 박스 위에 작은 산타 캐릭터가 걸어다니는 크리스마스 장식 추가.' },
